@@ -407,6 +407,10 @@
   --shadow-soft: var(--shadow-sm);
   --accent-panel: var(--color-info-panel);
   --accent-panel-text: var(--color-info-panel-text);
+  /* Pages reference these short names; they were never defined (radii/shadows
+     silently collapsed to zero). Alias them to the real scales. */
+  --radius: var(--radius-lg);
+  --shadow: var(--shadow-md);
 }
 /* (The values flip automatically via the underlying --color-* tokens,
    so no separate [data-theme="dark"] block is needed here.) */
@@ -438,8 +442,14 @@
   --color-header-band-text: #FFFFFF;
   --color-focus-ring: #C59B3B;
   --color-tint: rgb(23 59 99 / 0.07);
-  --color-surface-glass: rgb(255 255 255 / 0.9);
-  --color-glass-border: rgb(255 255 255 / 0.92);
+
+  /* Glassmorphism tokens */
+  --color-surface-glass: rgba(255, 255, 255, 0.82);
+  --color-glass-border: rgba(255, 255, 255, 0.75);
+  --color-glass-border-strong: rgba(255, 255, 255, 0.85);
+  --backdrop-blur: blur(12px);
+  --backdrop-blur-sm: blur(6px);
+  --backdrop-blur-lg: blur(20px);
 }
 
 [data-theme="dark"] {
@@ -464,15 +474,23 @@
   --color-brand-on: #10243A;
   --color-accent: #D5AD55;
   --color-accent-hover: #E4C675;
-  --color-accent-subtle: rgb(213 173 85 / 0.14);
+  --color-accent-subtle: rgba(213, 173, 85, 0.14);
   --color-accent-text: #F0D991;
   --color-accent-on: #10243A;
   --color-header-band: #071321;
   --color-header-band-text: #FFFFFF;
   --color-focus-ring: #E4C675;
   --color-tint: rgb(213 173 85 / 0.08);
-  --color-surface-glass: rgb(17 36 58 / 0.94);
-  --color-glass-border: rgb(213 173 85 / 0.18);
+
+  /* Glassmorphism tokens for dark mode — tinted toward the navy bg so panels
+     sit in the palette instead of reading as gray slabs. */
+  --color-surface-glass: rgba(17, 36, 58, 0.82);
+  --color-glass-border: rgba(213, 173, 85, 0.16);
+  --color-glass-border-strong: rgba(213, 173, 85, 0.30);
+  --backdrop-blur: blur(14px);
+  --backdrop-blur-sm: blur(8px);
+  --backdrop-blur-lg: blur(24px);
+
   --color-success: #69D2A1;
   --color-success-text: #C8F1DD;
   --color-warning: #E7C56E;

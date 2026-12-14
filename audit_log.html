@@ -19,7 +19,12 @@
      components come from shared/design-tokens.css and shared/components.css.
      Legacy var names are aliased at the bottom of design-tokens.css. */
   *{box-sizing:border-box;}
-  body{ margin:0; background:radial-gradient(circle at 15% -10%, var(--color-tint), transparent 55%), var(--paper); color:var(--graphite); font-family:'Public Sans',system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
+  body{ margin:0; background:
+      radial-gradient(circle at 15% -10%, var(--color-tint), transparent 55%),
+      radial-gradient(ellipse at 88% 6%, rgb(213 173 85 / 0.09), transparent 26rem),
+      var(--paper);
+    background-attachment:fixed;
+    color:var(--graphite); font-family:'Public Sans',system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
   .wrap{max-width:1100px; margin:0 auto; padding:32px 26px 90px;}
   a{color:inherit;}
   .back-link{ font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--muted); text-decoration:none; border-bottom:1px solid transparent; }
@@ -27,40 +32,44 @@
   header{display:flex; align-items:flex-start; justify-content:space-between; gap:20px; flex-wrap:wrap; margin-bottom:22px;}
   .brand-eyebrow{ font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--sage); margin:8px 0 6px; }
   h1{ font-family:'Merriweather',serif; font-weight:700; font-size:clamp(26px,4vw,38px); margin:0; color:var(--ink); line-height:1.05; }
-  #accessLockedPanel, #loadPanel{ background:var(--card); border:1.5px dashed var(--paper-line); border-radius:var(--radius); padding:26px; text-align:center; margin-bottom:28px; }
+  #accessLockedPanel, #loadPanel{ background:var(--color-surface-glass); border:1.5px dashed var(--color-border); border-radius:var(--radius); padding:26px; text-align:center; margin-bottom:28px; backdrop-filter:var(--backdrop-blur); -webkit-backdrop-filter:var(--backdrop-blur); }
   #accessLockedPanel h2, #loadPanel h2{ font-family:'Merriweather',serif; color:var(--ink); margin:0 0 6px; font-size:20px; }
   #accessLockedPanel p, #loadPanel p{ color:var(--muted); font-size:13.5px; margin:0 0 18px; max-width:480px; margin-left:auto; margin-right:auto; }
   .toolbar{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between; margin-bottom:16px; }
   .toolbar input, .toolbar select{ font-family:'Public Sans',sans-serif; font-size:13px; padding:8px 10px; border:1.5px solid var(--paper-line); border-radius:6px; background:var(--card); color:var(--ink); }
   .note{ font-size:12px; color:var(--muted); }
-  table{ width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--paper-line); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); }
-  thead th{ text-align:left; font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); background:var(--paper-line); padding:10px 14px; border-bottom:1px solid var(--paper-line); }
-  tbody td{ padding:10px 14px; font-size:13px; border-bottom:1px dashed var(--paper-line); vertical-align:top; }
+  /* Professional generic table — flat bordered surface, zebra rows, no card-per-row. */
+  .table-shell{
+    background:var(--color-surface-glass);
+    border:1px solid var(--color-glass-border);
+    border-radius:var(--radius);
+    overflow:hidden;
+    backdrop-filter:var(--backdrop-blur); -webkit-backdrop-filter:var(--backdrop-blur);
+  }
+  table{ width:100%; border-collapse:collapse; }
+  thead th{ text-align:left; font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--color-text-secondary); background:var(--color-brand-subtle); padding:11px 14px; border-bottom:1px solid var(--color-border); }
+  tbody td{ padding:10px 14px; font-size:13px; border-bottom:1px solid var(--color-border); vertical-align:top; }
+  tbody tr:nth-child(even) td{ background:var(--color-hover-wash); }
   tbody tr:last-child td{border-bottom:none;}
+  tbody tr:hover td{ background:var(--color-bg-hover); }
   td.ts{ font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--muted); white-space:nowrap; }
   td.action{font-weight:600; color:var(--ink);}
-  .empty{ text-align:center; color:var(--muted); font-size:14px; padding:34px 10px; background:var(--card); border:1px solid var(--paper-line); border-radius:var(--radius); }
+  .empty{ text-align:center; color:var(--muted); font-size:14px; padding:34px 10px; background:var(--color-surface-glass); border:1px solid var(--color-glass-border); border-radius:var(--radius); backdrop-filter:var(--backdrop-blur); -webkit-backdrop-filter:var(--backdrop-blur); }
   footer{text-align:center; color:var(--muted); font-size:12px; margin-top:36px;}
 
-  /* Mobile: convert the audit table to a stacked card list. Each cell carries
-     a data-label attribute (set in renderTable) so the label appears above
-     the value. Default layout is the table; the override kicks in <640px. */
+  /* Mobile: keep the table as a table where it fits; stack it inside the same
+     glass shell below 640px. Cells carry data-label attributes (set in
+     renderTable) so the label appears above the value. */
   @media (max-width: 640px) {
-    table, thead, tbody, tr, th, td { display: block; width: 100%; }
+    table, tbody, tr, td { display: block; width: 100%; }
     thead { display: none; }
-    tbody tr {
-      background: var(--card);
-      border: 1px solid var(--paper-line);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      margin-bottom: 12px;
-      padding: 8px 0;
-    }
+    tbody tr { border-bottom: 1px solid var(--color-border); }
+    tbody tr:last-child { border-bottom: none; }
     tbody td {
-      border-bottom: 1px dashed var(--paper-line);
-      padding: 8px 14px;
+      border-bottom: none;
+      padding: 7px 14px;
     }
-    tbody td:last-child { border-bottom: none; }
+    tbody tr:nth-child(even) td, tbody tr:hover td { background: transparent; }
     tbody td::before {
       content: attr(data-label);
       display: block;
@@ -201,7 +210,7 @@ function renderTable(){
     wrap.innerHTML = '<div class="empty">No matching log entries.</div>';
     return;
   }
-  wrap.innerHTML = `<table>
+  wrap.innerHTML = `<div class="table-shell"><table>
     <thead><tr><th>Timestamp</th><th>Actor</th><th>Role</th><th>Action</th><th>Details</th></tr></thead>
     <tbody>
       ${filtered.map(e => `<tr>
@@ -212,7 +221,7 @@ function renderTable(){
         <td data-label="Details">${escapeHtml(e.details)}</td>
       </tr>`).join('')}
     </tbody>
-  </table>`;
+  </table></div>`;
 }
 document.getElementById('searchInput').addEventListener('input', renderTable);
 document.getElementById('roleFilter').addEventListener('change', renderTable);

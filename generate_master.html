@@ -154,13 +154,14 @@
 
   /* ---- Stepped card ---- */
   section.panel {
-    background: var(--color-bg-elevated);
-    border: 1px solid var(--color-border);
+    background: var(--color-surface-glass);
+    border: 1px solid var(--color-glass-border);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-sm);
     padding: 0;
     margin-top: 22px;
     overflow: hidden;
+    backdrop-filter: var(--backdrop-blur); -webkit-backdrop-filter: var(--backdrop-blur);
   }
   section.panel .panel-head {
     display: flex;

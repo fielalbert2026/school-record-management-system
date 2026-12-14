@@ -17,7 +17,12 @@
   /* Page-specific layout only — colors / spacing / typography / shared
      components come from shared/design-tokens.css and shared/components.css. */
   *{box-sizing:border-box;}
-  body{ margin:0; background:radial-gradient(circle at 15% -10%, var(--color-tint), transparent 55%), var(--paper); color:var(--graphite); font-family:'Public Sans',system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
+  body{ margin:0; background:
+      radial-gradient(circle at 15% -10%, var(--color-tint), transparent 55%),
+      radial-gradient(ellipse at 88% 6%, rgb(213 173 85 / 0.09), transparent 26rem),
+      var(--paper);
+    background-attachment:fixed;
+    color:var(--graphite); font-family:'Public Sans',system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
   .wrap{max-width:1100px; margin:0 auto; padding:32px 26px 90px;}
   a{color:inherit;}
   .back-link{ font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--muted); text-decoration:none; border-bottom:1px solid transparent; }
@@ -25,7 +30,7 @@
   header{display:flex; align-items:flex-start; justify-content:space-between; gap:20px; flex-wrap:wrap; margin-bottom:22px;}
   .brand-eyebrow{ font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--sage); margin:8px 0 6px; }
   h1{ font-family:'Merriweather',serif; font-weight:700; font-size:clamp(26px,4vw,38px); margin:0; color:var(--ink); line-height:1.05; }
-  #accessLockedPanel, #loadPanel{ background:var(--card); border:1.5px dashed var(--paper-line); border-radius:var(--radius); padding:26px; text-align:center; margin-bottom:28px; }
+  #accessLockedPanel, #loadPanel{ background:var(--color-surface-glass); border:1.5px dashed var(--color-border); border-radius:var(--radius); padding:26px; text-align:center; margin-bottom:28px; backdrop-filter:var(--backdrop-blur); -webkit-backdrop-filter:var(--backdrop-blur); }
   #accessLockedPanel h2, #loadPanel h2{ font-family:'Merriweather',serif; color:var(--ink); margin:0 0 6px; font-size:20px; }
   #accessLockedPanel p, #loadPanel p{ color:var(--muted); font-size:13.5px; margin:0 0 18px; max-width:480px; margin-left:auto; margin-right:auto; }
   .toolbar{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between; margin-bottom:16px; }
@@ -49,7 +54,7 @@
   .live-stat .lbl{ font-family:'IBM Plex Mono',monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); }
   .role-row{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-bottom:20px; }
   @media (max-width:560px){ .role-row{grid-template-columns:1fr;} }
-  .role-card{ background:var(--card); border:1px solid var(--paper-line); border-radius:var(--radius); box-shadow:var(--shadow); padding:18px 20px; }
+  .role-card{ background:var(--color-surface-glass); border:1px solid var(--color-glass-border); border-radius:var(--radius); box-shadow:var(--shadow); padding:18px 20px; backdrop-filter:var(--backdrop-blur); -webkit-backdrop-filter:var(--backdrop-blur); }
   .role-card.master{ border-color: var(--color-brand); }
   .role-card.guest{ border-color: var(--color-accent); }
   .role-card-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
@@ -63,29 +68,33 @@
   ul.user-list li .who .meta{ font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--muted); margin-top:2px; }
   ul.user-list li .when{ font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--muted); white-space:nowrap; }
   .empty{ text-align:center; color:var(--muted); font-size:13.5px; padding:18px 8px; }
-  table{ width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--paper-line); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); }
-  thead th{ text-align:left; font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); background:var(--paper-line); padding:10px 14px; border-bottom:1px solid var(--paper-line); }
-  tbody td{ padding:10px 14px; font-size:13px; border-bottom:1px dashed var(--paper-line); vertical-align:top; }
+  /* Professional generic table — flat bordered surface, zebra rows, no card-per-row. */
+  .table-shell{
+    background:var(--color-surface-glass);
+    border:1px solid var(--color-glass-border);
+    border-radius:var(--radius);
+    overflow:hidden;
+    backdrop-filter:var(--backdrop-blur); -webkit-backdrop-filter:var(--backdrop-blur);
+  }
+  table{ width:100%; border-collapse:collapse; }
+  thead th{ text-align:left; font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--color-text-secondary); background:var(--color-brand-subtle); padding:11px 14px; border-bottom:1px solid var(--color-border); }
+  tbody td{ padding:10px 14px; font-size:13px; border-bottom:1px solid var(--color-border); vertical-align:top; }
+  tbody tr:nth-child(even) td{ background:var(--color-hover-wash); }
   tbody tr:last-child td{border-bottom:none;}
+  tbody tr:hover td{ background:var(--color-bg-hover); }
   td.ts{ font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--muted); white-space:nowrap; }
   td.name{ font-weight:600; color:var(--ink); }
   .end-session-btn{font-size:11px; padding:6px 9px; white-space:nowrap; color:var(--pencil-red);}
   @media (max-width: 640px) {
-    table, thead, tbody, tr, th, td { display: block; width: 100%; }
+    table, tbody, tr, td { display: block; width: 100%; }
     thead { display: none; }
-    tbody tr {
-      background: var(--card);
-      border: 1px solid var(--paper-line);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      margin-bottom: 12px;
-      padding: 8px 0;
-    }
+    tbody tr { border-bottom: 1px solid var(--color-border); }
+    tbody tr:last-child { border-bottom: none; }
     tbody td {
-      border-bottom: 1px dashed var(--paper-line);
-      padding: 8px 14px;
+      border-bottom: none;
+      padding: 7px 14px;
     }
-    tbody td:last-child { border-bottom: none; }
+    tbody tr:nth-child(even) td, tbody tr:hover td { background: transparent; }
     tbody td::before {
       content: attr(data-label);
       display: block;
@@ -262,7 +271,7 @@ function renderTable(rows){
     wrap.innerHTML = '<div class="empty">No matching sessions.</div>';
     return;
   }
-  wrap.innerHTML = `<table>
+  wrap.innerHTML = `<div class="table-shell"><table>
     <thead><tr><th>Name</th><th>Role</th><th>Page</th><th>Device / browser</th><th>Account sessions</th><th>Last seen</th><th>Session control</th></tr></thead>
     <tbody>
       ${rows.map(r => `<tr>
@@ -275,7 +284,7 @@ function renderTable(rows){
         <td data-label="Session control">${r.isOwner ? 'Protected' : `<button class="btn-ghost end-session-btn" type="button" data-session-id="${escapeHtml(r.sessionId)}" data-session-name="${escapeHtml(r.name)}" data-session-device="${escapeHtml(r.device || 'Unknown device')} / ${escapeHtml(r.browser || 'Unknown browser')}">End session</button>`}</td>
       </tr>`).join('')}
     </tbody>
-  </table>`;
+  </table></div>`;
 }
 
 function renderActivity(events){
@@ -288,7 +297,7 @@ function renderActivity(events){
     wrap.innerHTML = '<div class="empty">No sign-in activity matches your filter.</div>';
     return;
   }
-  wrap.innerHTML = `<table>
+  wrap.innerHTML = `<div class="table-shell"><table>
     <thead><tr><th>Time</th><th>User</th><th>Role</th><th>Event</th><th>Actor</th><th>Page</th></tr></thead>
     <tbody>
       ${filtered.map(event => `<tr>
@@ -300,7 +309,7 @@ function renderActivity(events){
         <td data-label="Page">${escapeHtml(event.page || '—')}</td>
       </tr>`).join('')}
     </tbody>
-  </table>`;
+  </table></div>`;
 }
 
 function render(){

@@ -4,6 +4,16 @@
    in each HTML file's <style> block; only true cross-page patterns go here.
    ========================================================================== */
 
+/* ---- Glassmorphism utility ---- */
+/* One-liner for pages that compose panels from the shared tokens. */
+.glass {
+  background: var(--color-surface-glass);
+  border: 1px solid var(--color-glass-border);
+  backdrop-filter: var(--backdrop-blur);
+  -webkit-backdrop-filter: var(--backdrop-blur);
+  box-shadow: var(--shadow-sm);
+}
+
 /* ---- Reset-ish for buttons (consistent across pages) ---- */
 button {
   font-family: var(--font-sans);

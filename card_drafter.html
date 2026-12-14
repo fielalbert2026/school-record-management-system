@@ -41,7 +41,7 @@ window.addEventListener('DOMContentLoaded', function(){
     .row .field { width: 100%; }
     .card-item .top { flex-direction: column; align-items: flex-start; }
   }
-  body{ margin:0; background:radial-gradient(circle at 15% -10%, var(--color-tint), transparent 55%), var(--paper); color:var(--graphite); font-family:'Public Sans',system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
+  body{ margin:0; background:radial-gradient(circle at 15% -10%, var(--color-tint), transparent 55%), radial-gradient(ellipse at 88% 8%, rgb(213 173 85 / 0.09), transparent 26rem), var(--paper); background-attachment:fixed; color:var(--graphite); font-family:'Public Sans',system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
   .wrap{max-width:900px; margin:0 auto; padding:32px 26px 90px;}
   a{color:inherit;}
   button{ font-family:'Public Sans',sans-serif; font-weight:600; font-size:13.5px; border-radius:7px; border:1.5px solid var(--ink); padding:9px 16px; cursor:pointer; background:transparent; color:var(--ink); transition:transform .12s ease, background .15s ease, opacity .15s ease; }
@@ -64,13 +64,13 @@ window.addEventListener('DOMContentLoaded', function(){
   .role-pill{ text-transform:uppercase; letter-spacing:.06em; font-size:10px; padding:3px 9px; border-radius:20px; }
   .role-pill.master{background:var(--sage-bg); color:var(--sage);}
   .role-pill.guest{background:var(--paper-line); color:var(--muted);}
-  #accessLockedPanel, #connectPanel, #tokenPanel{ background:var(--card); border:1.5px dashed var(--paper-line); border-radius:var(--radius); padding:26px; text-align:center; margin-bottom:28px; }
+  #accessLockedPanel, #connectPanel, #tokenPanel{ background:var(--color-surface-glass); border:1.5px dashed var(--color-border); backdrop-filter:var(--backdrop-blur); -webkit-backdrop-filter:var(--backdrop-blur); border-radius:var(--radius); padding:26px; text-align:center; margin-bottom:28px; }
   #accessLockedPanel h2, #connectPanel h2, #tokenPanel h2{ font-family:'Merriweather',serif; color:var(--ink); margin:0 0 6px; font-size:20px; }
   #accessLockedPanel p, #connectPanel p, #tokenPanel p{ color:var(--muted); font-size:13.5px; margin:0 0 18px; max-width:480px; margin-left:auto; margin-right:auto; }
   .actions{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; align-items:center;}
   #tokenPanel input[type="password"], #tokenPanel input[type="text"]{ font-family:'IBM Plex Mono',monospace; font-size:13px; padding:9px 10px; border:1.5px solid var(--paper-line); border-radius:6px; background:var(--card); color:var(--ink); }
   .lede{color:var(--muted); font-size:13.5px; max-width:64ch; line-height:1.55;}
-  section.panel{background:var(--card); border:1px solid var(--paper-line); border-radius:var(--radius); box-shadow:var(--shadow); padding:22px 24px; margin-top:20px;}
+  section.panel{background:var(--color-surface-glass); border:1px solid var(--color-glass-border); backdrop-filter:var(--backdrop-blur); -webkit-backdrop-filter:var(--backdrop-blur); border-radius:var(--radius); box-shadow:var(--shadow); padding:22px 24px; margin-top:20px;}
   .row{display:flex; gap:14px; flex-wrap:wrap; align-items:flex-end;}
   .field{display:flex; flex-direction:column; gap:5px; min-width:160px; margin-bottom:0;}
   .field.grow{flex:1;}
@@ -89,7 +89,7 @@ window.addEventListener('DOMContentLoaded', function(){
   .status.ok{color:var(--sage);}
   .progress-track{height:6px; background:var(--paper-line); border-radius:4px; overflow:hidden; margin-top:10px; display:none;}
   .progress-fill{height:100%; background:var(--highlighter); width:0%; transition:width .25s ease;}
-  .card-item{border:1.5px solid var(--paper-line); border-radius:8px; padding:14px 16px; margin-top:10px; background:var(--card);}
+  .card-item{border:1.5px solid var(--color-border); border-radius:8px; padding:14px 16px; margin-top:10px; background:var(--color-surface-glass); backdrop-filter:var(--backdrop-blur); -webkit-backdrop-filter:var(--backdrop-blur);}
   .card-item.discarded{opacity:.4;}
   .card-item .top{display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:8px;}
   .type-pill{font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--sage); background:var(--sage-bg); padding:2px 7px; border-radius:4px;}
