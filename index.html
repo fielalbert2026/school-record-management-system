@@ -24,7 +24,7 @@
   body{
     margin:0;
     background:
-      radial-gradient(ellipse at 8.5% 0%, var(--color-tint), transparent 34rem),
+      radial-gradient(ellipse at 8% 0%, var(--color-tint), transparent 34rem),
       radial-gradient(ellipse at 92% 12%, rgb(213 173 85 / 0.10), transparent 30rem),
       radial-gradient(ellipse at 50% 100%, rgb(23 59 99 / 0.08), transparent 38rem),
       linear-gradient(180deg, var(--paper), var(--color-bg-hover));
@@ -590,7 +590,6 @@ async function decryptNameGuest(id, ivB64, ctB64){
   const plainBuf = await crypto.subtle.decrypt({name:'AES-GCM', iv:b64ToBytes(ivB64)}, key, b64ToBytes(ctB64));
   return new TextDecoder().decode(plainBuf);
 }
-
 // PBKDF2, 300k rounds — used for both Master passphrase verification and their name-decryption key.
 async function pbkdf2Bits(payload, saltBytes, iterations){
   const keyMaterial = await crypto.subtle.importKey('raw', new TextEncoder().encode(payload), {name:'PBKDF2'}, false, ['deriveBits']);
