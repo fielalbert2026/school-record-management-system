@@ -62,8 +62,8 @@
 }
 .glass-table table { background: transparent; }
 .glass-table thead th { background: transparent; }
-.glass-table tbody tr:nth-child(even) td { background: rgba(255, 255, 255, 0.06); }
-[data-theme="light"] .glass-table tbody tr:nth-child(even) td { background: rgba(12, 14, 12, 0.03); }
+.glass-table tbody tr:nth-child(even) td { background: rgba(255, 255, 255, 0.08); }
+[data-theme="light"] .glass-table tbody tr:nth-child(even) td { background: rgba(12, 14, 12, 0.08); }
 .glass-input {
   background: rgba(255, 255, 255, 0.5);
   border: 1px solid var(--color-glass-border);
