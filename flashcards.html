@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<script>(function(){try{var t=localStorage.getItem('srms_theme')||'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<script>(function(){try{var t=localStorage.getItem('srms_theme')||'dark';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <script src="maintenance-guard.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Study Hub — Personalized School Record Management System</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <link rel="stylesheet" href="shared/design-tokens.css">
 <link rel="stylesheet" href="shared/components.css">
@@ -20,39 +20,38 @@
      components come from shared/design-tokens.css and shared/components.css.
      Legacy var names are aliased at the bottom of design-tokens.css. */
   *{box-sizing:border-box;}
-  select{ background:var(--card); color:var(--ink); border:1.5px solid var(--paper-line); border-radius:6px; font-family:'Public Sans',sans-serif; }
-  body{ margin:0; background:radial-gradient(ellipse at 10% 0%, var(--color-tint), transparent 36rem), radial-gradient(ellipse at 90% 10%, rgb(213 173 85 / 0.09), transparent 28rem), linear-gradient(180deg, var(--paper), var(--color-bg-hover)); background-attachment:fixed; color:var(--graphite); font-family:'Public Sans',system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
+  select{ background:var(--card); color:var(--ink); border:1.5px solid var(--paper-line); border-radius:6px; font-family:var(--font-sans); }
+  body{ margin:0; background:var(--paper); color:var(--graphite); font-family:var(--font-sans); -webkit-font-smoothing:antialiased; }
   .wrap{max-width:1040px; margin:0 auto; padding:36px 26px 90px;}
   a{color:inherit;}
   /* Button, .btn-*, .role-pill, .session-strip come from shared/components.css. */
-  .back-link{ display:inline-flex; align-items:center; min-height:34px; font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:#F7F8FA; text-decoration:none; border-bottom:1px solid transparent; }
-  .back-link:hover{color:#E7CB82; border-bottom-color:#E7CB82;}
-  header{position:relative; isolation:isolate; overflow:hidden; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; margin-bottom:26px; padding:26px 30px; border-radius:22px; border:1px solid rgb(213 173 85 / 0.32); background:linear-gradient(115deg, rgb(16 41 68 / 0.92), rgb(23 59 99 / 0.88) 75%, rgb(36 73 108 / 0.86)); backdrop-filter:var(--backdrop-blur-lg); -webkit-backdrop-filter:var(--backdrop-blur-lg); box-shadow:var(--shadow-md), inset 0 1px 0 rgb(255 255 255 / 0.10);}
-  header::after{content:""; position:absolute; z-index:-1; width:210px; height:210px; right:-70px; top:-120px; border:1px solid rgb(231 203 130 / 0.4); border-radius:50%; box-shadow:0 0 0 22px rgb(231 203 130 / 0.06), 0 0 0 46px rgb(231 203 130 / 0.04);}
-  .brand-eyebrow{ font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:#E7CB82; margin:8px 0 8px; }
-  h1{ font-family:'Merriweather',serif; font-weight:700; font-size:clamp(27px,4vw,40px); margin:0; color:#FFFFFF; line-height:1.2; }
-  #accessLockedPanel, #loadPanel, #connectPanel, #tokenPanel{ background:var(--color-surface-glass); border:1px solid var(--color-glass-border); backdrop-filter:var(--backdrop-blur); -webkit-backdrop-filter:var(--backdrop-blur); border-left:4px solid var(--color-accent); border-radius:16px; padding:28px 30px; text-align:center; margin-bottom:28px; box-shadow:var(--shadow-sm); }
-  #accessLockedPanel h2, #loadPanel h2, #connectPanel h2, #tokenPanel h2{ font-family:'Merriweather',serif; color:var(--ink); margin:0 0 6px; font-size:20px; }
-  #accessLockedPanel p, #loadPanel p, #connectPanel p, #tokenPanel p{ color:var(--muted); font-size:13.5px; line-height:1.7; margin:0 auto 18px; max-width:540px; overflow-wrap:anywhere; }
+  .back-link{ display:inline-flex; align-items:center; min-height:34px; font-family:var(--font-mono); font-size:11.5px; color:var(--color-text-secondary); text-decoration:none; border-bottom:1px solid transparent; }
+  .back-link:hover{color:var(--ink); border-bottom-color:var(--ink);}
+  header{position:relative; isolation:isolate; overflow:hidden; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; margin-bottom:22px; padding:22px 26px; border-radius:var(--radius-lg); border:1px solid var(--color-glass-border); background:var(--color-surface-glass); backdrop-filter:var(--backdrop-blur); -webkit-backdrop-filter:var(--backdrop-blur);}
+  header::after{display:none;}
+  h1{ font-family:var(--font-display); font-weight:800; font-size:clamp(24px,4vw,36px); margin:0; color:var(--color-text-primary); line-height:1.05; letter-spacing:-0.025em; }
+  #accessLockedPanel, #loadPanel, #connectPanel, #tokenPanel{ background:var(--color-surface-glass); border:1px solid var(--color-glass-border); border-left:4px solid var(--color-brand); border-radius:var(--radius-lg); backdrop-filter:var(--backdrop-blur); -webkit-backdrop-filter:var(--backdrop-blur); padding:28px 30px; text-align:center; margin-bottom:28px; box-shadow:var(--shadow-sm); }
+  #accessLockedPanel h2, #loadPanel h2, #connectPanel h2, #tokenPanel h2{ font-family:var(--font-display); color:var(--ink); margin:0 0 6px; font-size:20px; }
+  #accessLockedPanel p, #loadPanel p, #connectPanel p, #tokenPanel p{ color:var(--color-text-secondary); font-size:13.5px; line-height:1.7; margin:0 auto 18px; max-width:540px; overflow-wrap:anywhere; }
   .actions{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; align-items:center;}
-  #tokenPanel input[type="password"]{ font-family:'IBM Plex Mono',monospace; font-size:13px; padding:9px 10px; border:1.5px solid var(--paper-line); border-radius:6px; background:var(--card); color:var(--ink); }
+  #tokenPanel input[type="password"]{ font-family:var(--font-mono); font-size:13px; padding:9px 10px; border:1.5px solid var(--paper-line); border-radius:6px; background:var(--card); color:var(--ink); }
 
-  .section-toolbar{display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; flex-wrap:wrap; gap:10px; padding:14px 16px; border:1px solid var(--color-glass-border); border-bottom:3px solid var(--color-accent); border-radius:14px; background:var(--color-surface-glass); box-shadow:var(--shadow-sm); backdrop-filter:var(--backdrop-blur); -webkit-backdrop-filter:var(--backdrop-blur);}
-  .section-toolbar h2{font-family:'Merriweather',serif; font-size:19px; color:var(--ink); margin:0;}
-  select{ font-family:'Public Sans',sans-serif; font-size:13.5px; padding:8px 10px; border:1.5px solid var(--paper-line); border-radius:6px; background:var(--card); color:var(--ink); }
+  .section-toolbar{display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; flex-wrap:wrap; gap:10px; padding:14px 16px; border:1px solid var(--color-glass-border); border-bottom:2px solid var(--color-brand); border-radius:var(--radius-lg); background:var(--color-surface-glass); backdrop-filter:var(--backdrop-blur); -webkit-backdrop-filter:var(--backdrop-blur); box-shadow:var(--shadow-sm);}
+  .section-toolbar h2{font-family:var(--font-display); font-size:19px; color:var(--color-text-primary); margin:0;}
+  select{ font-family:var(--font-sans); font-size:13.5px; padding:8px 10px; border:1.5px solid var(--paper-line); border-radius:6px; background:var(--card); color:var(--ink); }
 
   /* Review card */
-  .review-wrap{ background:var(--color-surface-glass); border:1px solid var(--color-glass-border); backdrop-filter:var(--backdrop-blur); -webkit-backdrop-filter:var(--backdrop-blur); border-top:4px solid var(--color-accent); border-radius:20px; box-shadow:var(--shadow-md); padding:32px clamp(20px, 4vw, 40px); margin-bottom:24px; }
-  .review-meta{ display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--muted); }
+  .review-wrap{ background:var(--color-surface-glass); border:1px solid var(--color-glass-border); border-radius:var(--radius-lg); backdrop-filter:var(--backdrop-blur); -webkit-backdrop-filter:var(--backdrop-blur); padding:32px clamp(20px, 4vw, 40px); margin-bottom:24px; }
+  .review-meta{ display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; font-family:var(--font-mono); font-size:11.5px; color:var(--color-text-secondary); }
   .review-face{ min-height:140px; display:flex; align-items:center; justify-content:center; text-align:center; padding:24px 18px; }
-  .review-text{ max-width:760px; font-family:'Merriweather',serif; font-size:22px; color:var(--ink); line-height:1.7; overflow-wrap:anywhere; }
-  .blank{ display:inline-block; min-width:64px; border-bottom:2.5px solid var(--highlighter); background:var(--highlighter-wash); color:transparent; padding:0 4px; border-radius:3px 3px 0 0; }
-  .blank.revealed{ color:var(--pencil-red); border-bottom-color:var(--pencil-red); background:transparent; font-weight:700; }
-  .review-back{ font-size:19px; color:var(--sage); margin-top:14px; font-weight:600; }
+  .review-text{ max-width:760px; font-family:var(--font-display); font-size:22px; font-weight:500; color:var(--color-text-primary); line-height:1.7; overflow-wrap:anywhere; }
+  .blank{ display:inline-block; min-width:64px; border-bottom:2.5px solid var(--color-brand); color:transparent; padding:0 4px; border-radius:3px 3px 0 0; }
+  .blank.revealed{ color:var(--color-brand); border-bottom-color:var(--color-brand); background:transparent; font-weight:700; }
+  .review-back{ font-size:19px; color:var(--color-brand-text); margin-top:14px; font-weight:600; }
   .review-controls{ display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin-top:20px; }
   .review-controls .review-show-btn{ grid-column:1 / -1; justify-self:center; padding:10px 28px; }
   .review-controls .grade-btn{ width:100%; white-space:nowrap; padding:10px 8px; font-size:12.5px; }
-  .review-card-actions{ display:flex; align-items:center; justify-content:flex-end; gap:8px; margin-top:14px; padding-top:12px; border-top:1px solid var(--paper-line); }
+  .review-card-actions{ display:flex; align-items:center; justify-content:flex-end; gap:8px; margin-top:14px; padding-top:12px; border-top:1px solid var(--color-border); }
   .review-card-actions .note{ margin-right:auto; }
   .review-card-actions[hidden]{ display:none; }
   @media (max-width:560px){
@@ -62,14 +61,14 @@
   .empty{ text-align:center; color:var(--muted); font-size:14px; padding:34px 10px; }
 
   /* Manage panel */
-  .panel{ background:var(--color-surface-glass); border:1px solid var(--color-glass-border); border-radius:var(--radius); box-shadow:var(--shadow); padding:22px; margin-bottom:24px; display:none; backdrop-filter:var(--backdrop-blur); -webkit-backdrop-filter:var(--backdrop-blur); }
+  .panel{ background:var(--color-surface-glass); border:1px solid var(--color-glass-border); border-radius:var(--radius-lg); backdrop-filter:var(--backdrop-blur); -webkit-backdrop-filter:var(--backdrop-blur); padding:22px; margin-bottom:24px; display:none; }
   .panel.open{display:block;}
   .type-toggle{ display:flex; gap:8px; margin-bottom:14px; }
   .type-toggle button{ flex:1; }
-  .type-toggle button.active{ background:var(--ink); color:var(--paper); }
+  .type-toggle button.active{ background:var(--color-brand); color:var(--color-brand-on); font-weight:700; box-shadow:var(--glow-brand); }
   .field{display:flex; flex-direction:column; gap:5px; margin-bottom:12px;}
   label{ font-size:11.5px; font-weight:600; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); }
-  input, textarea{ font-family:'Public Sans',sans-serif; font-size:14px; padding:9px 10px; border:1.5px solid var(--paper-line); border-radius:6px; background:var(--card); color:var(--ink); width:100%; }
+  input, textarea{ font-family:var(--font-sans); font-size:14px; padding:9px 10px; border:1.5px solid var(--paper-line); border-radius:6px; background:var(--card); color:var(--ink); width:100%; }
   textarea{min-height:70px; resize:vertical;}
   .hint{font-size:12px; color:var(--muted); margin-top:-6px; margin-bottom:8px;}
   #f_front_host .rt-area img{display:block;max-width:100%;max-height:360px;object-fit:contain;margin:10px auto;border-radius:8px;}
@@ -84,7 +83,7 @@
   .card-row{ display:flex; align-items:center; gap:12px; padding:11px 4px; border-bottom:1px dashed var(--paper-line); }
   .card-row:last-child{border-bottom:none;}
   .card-row:hover{background:var(--color-hover-wash);}
-  .card-row .deck-pill{ font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--sage); background:var(--sage-bg); padding:2px 6px; border-radius:4px; flex-shrink:0; }
+  .card-row .deck-pill{ font-family:var(--font-mono); font-size:10.5px; color:var(--color-brand); background:var(--color-brand-subtle); padding:2px 6px; border-radius:4px; flex-shrink:0; }
   .card-row .front-snip{font-size:13.5px; color:var(--ink); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
   .card-row label{display:flex; align-items:center; gap:12px; overflow:hidden; cursor:pointer; flex:1; min-width:0; font-size:inherit; font-weight:inherit; text-transform:none; letter-spacing:normal; color:inherit;}
   .row-actions{display:flex; gap:6px; flex-shrink:0;}
@@ -99,8 +98,8 @@
     background:var(--card); cursor:pointer; position:relative;
     transition:background .12s ease, border-color .12s ease;
   }
-  input[type="checkbox"].card-select:hover, input[type="checkbox"].deck-select-all:hover{ border-color:var(--sage); }
-  input[type="checkbox"].card-select:checked, input[type="checkbox"].deck-select-all:checked{ background:var(--sage); border-color:var(--sage); }
+  input[type="checkbox"].card-select:hover, input[type="checkbox"].deck-select-all:hover{ border-color:var(--color-brand); }
+  input[type="checkbox"].card-select:checked, input[type="checkbox"].deck-select-all:checked{ background:var(--color-brand); border-color:var(--color-brand); }
   input[type="checkbox"].card-select:checked::after, input[type="checkbox"].deck-select-all:checked::after{
     content:''; position:absolute; left:5px; top:1px; width:4px; height:9px;
     border:solid var(--color-brand-on); border-width:0 2px 2px 0; transform:rotate(45deg);
@@ -109,15 +108,15 @@
   /* Manage cards — collapsible deck groups + bulk select */
   .manage-toolbar{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:12px;}
   #manageSearch{flex:1; min-width:180px;}
-  .bulk-bar{display:none; align-items:center; gap:10px; background:var(--sage-bg); border:1px solid var(--sage); border-radius:8px; padding:7px 12px;}
+  .bulk-bar{display:none; align-items:center; gap:10px; background:var(--color-brand-subtle); border:1px solid var(--color-brand); border-radius:8px; padding:7px 12px;}
   .bulk-bar .note{color:var(--ink);}
   .bulk-bar button{padding:6px 12px; font-size:12.5px;}
   .btn-delete-selected{border-color:var(--pencil-red); color:var(--pencil-red); background:var(--card);}
   [data-theme="dark"] .btn-delete-selected{background:transparent;}
   /* ---- Deck tree (browser + manage share these). Flat, compact, nested by
      a hairline guide instead of boxes-inside-boxes. ---- */
-  .deck-browser-all{ background:var(--color-surface-glass); border:1px solid var(--color-glass-border); backdrop-filter:var(--backdrop-blur); -webkit-backdrop-filter:var(--backdrop-blur); border-left:4px solid var(--color-accent); border-radius:16px; padding:14px 18px; margin-bottom:12px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; box-shadow:var(--shadow-sm); }
-  .dba-title{font-family:'Merriweather',serif; font-size:15px; color:var(--ink); font-weight:700;}
+  .deck-browser-all{ background:var(--color-surface-glass); border:1px solid var(--color-glass-border-strong); border-left:4px solid var(--color-brand); border-radius:var(--radius-lg); backdrop-filter:var(--backdrop-blur); -webkit-backdrop-filter:var(--backdrop-blur); padding:14px 18px; margin-bottom:12px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+  .dba-title{font-family:var(--font-display); font-size:15px; color:var(--ink); font-weight:700;}
   #deckFilterRow{ display:none; margin-bottom:10px; }
   #deckFilterInput{ flex:1; }
   .dnode > summary{ list-style:none; cursor:pointer; display:flex; align-items:center; gap:10px; min-height:48px; padding:8px 12px; border-radius:12px; line-height:1.55; }
@@ -126,14 +125,14 @@
   .dnode[open] > summary::before{ transform:rotate(90deg); color:var(--color-accent-text); }
   .dnode > summary:hover{ background:var(--color-hover-wash); }
   .dn-name{ flex:1; min-width:0; color:var(--ink); font-weight:600; font-size:14px; overflow-wrap:anywhere; }
-  .dn-meta{ font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--color-text-secondary); white-space:nowrap; padding:4px 9px; border-radius:999px; background:var(--color-brand-subtle); }
+  .dn-meta{ font-family:var(--font-mono); font-size:11px; color:var(--color-text-secondary); white-space:nowrap; padding:4px 9px; border-radius:999px; background:var(--color-brand-subtle); }
   .dn-start{ flex-shrink:0; min-height:34px; padding:4px 12px; }
   .dn-body{ margin-left:14px; padding:6px 0 8px 18px; border-left:2px solid var(--color-border-strong); }
   .dnode .card-list{ padding:0 0 4px; }
   .dnode .card-row{ padding:9px 8px; gap:10px; line-height:1.6; }
   .dnode .front-snip{ white-space:normal; overflow:visible; text-overflow:clip; font-size:13px; line-height:1.65; overflow-wrap:anywhere; }
-  .dnode.d0{ background:var(--color-surface-glass); border:1px solid var(--color-glass-border); backdrop-filter:var(--backdrop-blur); -webkit-backdrop-filter:var(--backdrop-blur); border-radius:18px; margin-bottom:10px; padding:5px 7px 7px; box-shadow:var(--shadow-sm); }
-  .dnode.d0 > summary .dn-name{ font-family:'Merriweather',serif; font-size:15px; font-weight:700; }
+  .dnode.d0{ background:var(--color-surface-glass); border:1px solid var(--color-glass-border); border-radius:var(--radius-lg); backdrop-filter:var(--backdrop-blur); -webkit-backdrop-filter:var(--backdrop-blur); margin-bottom:10px; padding:5px 7px 7px; }
+  .dnode.d0 > summary .dn-name{ font-family:var(--font-display); font-size:15px; font-weight:700; }
   .dnode.d0 > .dn-body{ margin-left:16px; padding:2px 6px 8px 18px; }
   .dnode.d0[open] > summary{ border-bottom:1px solid var(--color-border); border-radius:12px 12px 0 0; margin-bottom:4px; }
   .dnode.d1 > summary .dn-name{ font-size:14px; }
@@ -156,15 +155,15 @@
   .dn-del{ flex-shrink:0; min-height:30px; padding:2px 8px; color:var(--pencil-red); }
   .dn-start:disabled{ opacity:.4; }
   #deckFormPanel select, #deckFormPanel input{ width:100%; }
-  #deckAddedNote{ color:var(--sage); font-size:12.5px; margin-right:auto; align-self:center; }
+  #deckAddedNote{ color:var(--color-brand); font-size:12.5px; margin-right:auto; align-self:center; }
   #deckAddedNote:empty{ display:none; }
   .toolbar-actions{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
 
   /* Add-card form helpers */
   #recentDecks{ display:flex; gap:6px; flex-wrap:wrap; margin-top:6px; }
   #recentDecks:empty{ display:none; }
-  .deck-chip{ font-family:'IBM Plex Mono',monospace; font-size:11.5px; font-weight:500; padding:4px 10px; border-radius:var(--radius-full); border:1px solid var(--paper-line); background:var(--color-bg-hover); color:var(--graphite); max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  #cardAddedNote{ color:var(--sage); font-size:12.5px; margin-right:auto; align-self:center; }
+  .deck-chip{ font-family:var(--font-mono); font-size:11.5px; font-weight:500; padding:4px 10px; border-radius:var(--radius-full); border:1px solid var(--color-border); background:var(--color-bg-hover); color:var(--color-text-secondary); max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  #cardAddedNote{ color:var(--color-brand); font-size:12.5px; margin-right:auto; align-self:center; }
   #cardAddedNote:empty{ display:none; }
 
   @media (max-width:560px){
@@ -195,10 +194,10 @@
   .coll-section{ margin-bottom:22px; }
   .coll-section > .section-toolbar{ margin-bottom:0; padding:6px 0; border-bottom:1px solid var(--paper-line); }
   .coll-section.open > .section-toolbar{ margin-bottom:14px; }
-  .sec-h{ margin:0; font-family:'Merriweather',serif; font-size:19px; color:var(--ink); }
+  .sec-h{ margin:0; font-family:var(--font-display); font-size:19px; color:var(--ink); }
   .sec-toggle{ display:inline-flex; align-items:center; gap:10px; min-height:40px; padding:4px 8px 4px 0; border:none; background:none; color:inherit; font:inherit; cursor:pointer; border-radius:var(--radius-sm); }
   .sec-toggle:focus-visible{ outline:2px solid var(--color-focus-ring); outline-offset:2px; }
-  .sec-sign{ display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; border-radius:50%; border:1.5px solid var(--paper-line); font-family:'IBM Plex Mono',monospace; font-size:16px; line-height:1; color:var(--muted); transition:background .14s ease, color .14s ease, border-color .14s ease; }
+  .sec-sign{ display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; border-radius:50%; border:1.5px solid var(--paper-line); font-family:var(--font-mono); font-size:16px; line-height:1; color:var(--muted); transition:background .14s ease, color .14s ease, border-color .14s ease; }
   .sec-toggle:hover .sec-sign, .coll-section.open .sec-sign{ background:var(--color-accent-subtle); color:var(--color-accent-text); border-color:var(--color-accent); }
   .coll-section:not(.open) .sec-open-only, .coll-section:not(.open) #addDeckToggleBtn{ display:none !important; }
 
@@ -212,7 +211,7 @@
   .res-file:hover, .res-file:focus-visible{ background:var(--color-hover-wash); }
   .res-open{ display:flex; align-items:center; gap:11px; flex:1; min-width:0; min-height:38px; padding:4px 6px; border-radius:8px; color:inherit; text-decoration:none; }
   .res-open:hover .res-name, .res-open:focus-visible .res-name{ color:var(--color-brand-text); text-decoration:underline; text-underline-offset:3px; }
-  .res-ext{ font-family:'IBM Plex Mono',monospace; font-size:10px; font-weight:600; letter-spacing:.04em; color:var(--color-accent-text); background:var(--color-accent-subtle); padding:5px 7px; border:1px solid rgb(213 173 85 / 0.3); border-radius:6px; flex-shrink:0; min-width:44px; text-align:center; }
+  .res-ext{ font-family:var(--font-mono); font-size:10px; font-weight:600; letter-spacing:.04em; color:var(--color-accent-text); background:var(--color-accent-subtle); padding:5px 7px; border:1px solid var(--color-border); border-radius:6px; flex-shrink:0; min-width:44px; text-align:center; }
   .res-name{ flex:1; min-width:0; padding:3px 0; font-size:13.5px; line-height:1.55; overflow-wrap:anywhere; }
   .res-open .dn-meta{ flex-shrink:0; padding:3px 7px; background:transparent; }
   .res-download{ display:inline-flex; align-items:center; justify-content:center; flex:0 0 36px; width:36px; height:36px; padding:0; border:1px solid var(--color-border-strong); border-radius:10px; color:var(--color-brand-text); background:var(--color-bg-elevated); text-decoration:none; transition:background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast); }
@@ -233,9 +232,9 @@
   }
 
   /* ---- Deck label shown during multi-deck review ---- */
-  .deck-tag{ display:none; align-items:center; gap:8px; width:fit-content; max-width:100%; margin:0 auto 6px; padding:4px 12px 4px 4px; border:1px solid var(--paper-line); border-radius:var(--radius-full); background:var(--card); font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--graphite); }
+  .deck-tag{ display:none; align-items:center; gap:8px; width:fit-content; max-width:100%; margin:0 auto 6px; padding:4px 12px 4px 4px; border:1px solid var(--paper-line); border-radius:var(--radius-full); background:var(--card); font-family:var(--font-mono); font-size:11.5px; color:var(--graphite); }
   .deck-tag.show{ display:flex; }
-  .deck-tag-k{ flex-shrink:0; padding:2px 8px; border-radius:var(--radius-full); background:var(--sage-bg); color:var(--sage); font-weight:500; letter-spacing:.04em; text-transform:uppercase; font-size:10px; }
+  .deck-tag-k{ flex-shrink:0; padding:2px 8px; border-radius:var(--radius-full); background:var(--color-brand-subtle); color:var(--color-brand); font-weight:500; letter-spacing:.04em; text-transform:uppercase; font-size:10px; }
   .deck-tag-v{ min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 </style>
 </head>
@@ -245,7 +244,6 @@
   <header>
     <div>
       <a href="index.html" class="back-link">← Personalized School Record Management System</a>
-      <p class="brand-eyebrow">Module 02 · Study Hub</p>
       <h1>Study Hub</h1>
       <div class="session-strip" id="sessionStrip"></div>
     </div>
@@ -300,7 +298,7 @@
     </div>
     <div id="decksBody" hidden>
     <div class="panel" id="deckFormPanel">
-      <h3 style="font-family:'Merriweather',serif; margin:0 0 14px; color:var(--ink); font-size:17px;">New deck</h3>
+      <h3 style="font-family:var(--font-display); margin:0 0 14px; color:var(--ink); font-size:17px;">New deck</h3>
       <div class="field"><label for="nd_parent">Inside</label><select id="nd_parent"></select></div>
       <div class="field"><label for="nd_name">Deck name</label><input id="nd_name" placeholder="e.g. Biology" autocomplete="off" maxlength="160"></div>
       <div class="hint">Type <code>/</code> to make several levels at once, e.g. <code>3rd_Year / Midterm / Biology</code>. A deck can stay empty — cards can be added to it any time.</div>
@@ -324,7 +322,7 @@
         </div>
       </div>
       <div class="panel" id="customPanel" aria-label="Custom review">
-        <h3 style="font-family:'Merriweather',serif; margin:0 0 6px; color:var(--ink); font-size:17px;">Custom review</h3>
+        <h3 style="font-family:var(--font-display); margin:0 0 6px; color:var(--ink); font-size:17px;">Custom review</h3>
         <p class="note" style="margin:0 0 12px;">Select the sections you want to study or export — for example one lesson, several lessons, or a whole subject. Selecting a folder includes everything inside it.</p>
         <div class="cp-tools">
           <input id="cpFilter" type="search" placeholder="Filter decks…" aria-label="Filter decks in the picker">
@@ -381,7 +379,7 @@
     </div>
 
     <div class="panel" id="cardFormPanel">
-      <h3 id="cardFormTitle" style="font-family:'Merriweather',serif; margin:0 0 14px; color:var(--ink); font-size:17px;">Add a card</h3>
+      <h3 id="cardFormTitle" style="font-family:var(--font-display); margin:0 0 14px; color:var(--ink); font-size:17px;">Add a card</h3>
       <div class="type-toggle">
         <button type="button" id="typeBasicBtn" class="active">Front / Back</button>
         <button type="button" id="typeClozeBtn">Fill in the blank</button>
