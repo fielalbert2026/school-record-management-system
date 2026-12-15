@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <script src="maintenance-guard.js"></script>
-<script>(function(){try{var t=localStorage.getItem('srms_theme')||'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<script>(function(){try{var t=localStorage.getItem('srms_theme')||'dark';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Active Users — Personalized School Record Management System</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <link rel="stylesheet" href="shared/design-tokens.css">
 <link rel="stylesheet" href="shared/components.css">
@@ -17,74 +17,69 @@
   /* Page-specific layout only — colors / spacing / typography / shared
      components come from shared/design-tokens.css and shared/components.css. */
   *{box-sizing:border-box;}
-  body{ margin:0; background:
-      radial-gradient(circle at 15% -10%, var(--color-tint), transparent 55%),
-      radial-gradient(ellipse at 88% 6%, rgb(213 173 85 / 0.09), transparent 26rem),
-      var(--paper);
-    background-attachment:fixed;
-    color:var(--graphite); font-family:'Public Sans',system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
+  body{ margin:0; background:var(--paper); color:var(--graphite); font-family:var(--font-sans); -webkit-font-smoothing:antialiased; }
   .wrap{max-width:1100px; margin:0 auto; padding:32px 26px 90px;}
   a{color:inherit;}
-  .back-link{ font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--muted); text-decoration:none; border-bottom:1px solid transparent; }
+  .back-link{ font-family:var(--font-mono); font-size:11.5px; color:var(--muted); text-decoration:none; border-bottom:1px solid transparent; }
   .back-link:hover{color:var(--ink); border-bottom-color:var(--ink);}
-  header{display:flex; align-items:flex-start; justify-content:space-between; gap:20px; flex-wrap:wrap; margin-bottom:22px;}
-  .brand-eyebrow{ font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--sage); margin:8px 0 6px; }
-  h1{ font-family:'Merriweather',serif; font-weight:700; font-size:clamp(26px,4vw,38px); margin:0; color:var(--ink); line-height:1.05; }
-  #accessLockedPanel, #loadPanel{ background:var(--color-surface-glass); border:1.5px dashed var(--color-border); border-radius:var(--radius); padding:26px; text-align:center; margin-bottom:28px; backdrop-filter:var(--backdrop-blur); -webkit-backdrop-filter:var(--backdrop-blur); }
-  #accessLockedPanel h2, #loadPanel h2{ font-family:'Merriweather',serif; color:var(--ink); margin:0 0 6px; font-size:20px; }
+  header{display:flex; align-items:flex-start; justify-content:space-between; gap:20px; flex-wrap:wrap; margin-bottom:18px;}
+  h1{ font-family:var(--font-display); font-weight:800; font-size:clamp(24px,4vw,36px); margin:0; color:var(--color-text-primary); line-height:1.05; letter-spacing:-0.025em; }
+  #accessLockedPanel, #loadPanel{ background:var(--color-surface-glass); border:1px solid var(--color-glass-border); border-radius:var(--radius-lg); backdrop-filter:var(--backdrop-blur); -webkit-backdrop-filter:var(--backdrop-blur); padding:26px; text-align:center; margin-bottom:28px; }
+  #accessLockedPanel h2, #loadPanel h2{ font-family:var(--font-display); color:var(--ink); margin:0 0 6px; font-size:20px; }
   #accessLockedPanel p, #loadPanel p{ color:var(--muted); font-size:13.5px; margin:0 0 18px; max-width:480px; margin-left:auto; margin-right:auto; }
   .toolbar{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between; margin-bottom:16px; }
   .toolbar .left{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
-  .toolbar input{ font-family:'Public Sans',sans-serif; font-size:13px; padding:8px 10px; border:1.5px solid var(--paper-line); border-radius:6px; background:var(--card); color:var(--ink); }
+  .toolbar input{ font-family:var(--font-sans); font-size:13px; padding:8px 10px; border:1.5px solid var(--paper-line); border-radius:6px; background:var(--card); color:var(--ink); }
   .note{ font-size:12px; color:var(--muted); }
   .pulse-dot{
     display:inline-block; width:9px; height:9px; border-radius:50%;
-    background: var(--sage); margin-right:7px; vertical-align:middle;
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--sage) 55%, transparent);
+    background: var(--color-brand); margin-right:7px; vertical-align:middle;
+    box-shadow: 0 0 0 0 rgb(196 245 63 / .55), 0 0 6px rgb(196 245 63 / .4);
     animation: presence-pulse 2.4s ease-out infinite;
   }
   @keyframes presence-pulse {
-    0%   { box-shadow: 0 0 0 0 color-mix(in srgb, var(--sage) 55%, transparent); }
-    70%  { box-shadow: 0 0 0 10px color-mix(in srgb, var(--sage) 0%, transparent); }
-    100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--sage) 0%, transparent); }
+    0%   { box-shadow: 0 0 0 0 rgb(196 245 63 / .55), 0 0 6px rgb(196 245 63 / .4); }
+    70%  { box-shadow: 0 0 0 10px rgb(196 245 63 / 0), 0 0 12px rgb(196 245 63 / .3); }
+    100% { box-shadow: 0 0 0 0 rgb(196 245 63 / .55), 0 0 6px rgb(196 245 63 / .4); }
   }
-  [data-theme="dark"] .pulse-dot{ background: var(--sage); }
   .live-stat{ display:flex; align-items:center; gap:14px; }
-  .live-stat .num{ font-family:'Merriweather',serif; font-weight:900; font-size:32px; color:var(--ink); line-height:1; }
-  .live-stat .lbl{ font-family:'IBM Plex Mono',monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); }
+  .live-stat .num{ font-family:var(--font-display); font-weight:900; font-size:32px; color:var(--color-text-primary); line-height:1; }
+  .live-stat .lbl{ font-family:var(--font-mono); font-size:10.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); }
   .role-row{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-bottom:20px; }
   @media (max-width:560px){ .role-row{grid-template-columns:1fr;} }
-  .role-card{ background:var(--color-surface-glass); border:1px solid var(--color-glass-border); border-radius:var(--radius); box-shadow:var(--shadow); padding:18px 20px; backdrop-filter:var(--backdrop-blur); -webkit-backdrop-filter:var(--backdrop-blur); }
-  .role-card.master{ border-color: var(--color-brand); }
+  .role-card{ background:var(--color-surface-glass); border:1px solid var(--color-glass-border); border-radius:var(--radius-lg); backdrop-filter:var(--backdrop-blur); -webkit-backdrop-filter:var(--backdrop-blur); padding:18px 20px; }
+  .role-card.master{ border-color: var(--color-brand); box-shadow:var(--glow-brand); }
   .role-card.guest{ border-color: var(--color-accent); }
   .role-card-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
-  .role-card h3{ font-family:'Merriweather',serif; font-size:15px; color:var(--ink); margin:0; }
-  .role-card .count{ font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--muted); }
+  .role-card h3{ font-family:var(--font-display); font-size:15px; color:var(--color-text-primary); margin:0; }
+  .role-card .count{ font-family:var(--font-mono); font-size:12px; color:var(--muted); }
   @media (max-width:800px){ .role-row{grid-template-columns:repeat(2,minmax(0,1fr));} }
   ul.user-list{ list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:6px; }
-  ul.user-list li{ display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:6px; background:var(--paper); border:1px solid var(--paper-line); font-size:13.5px; }
+  ul.user-list li{ display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:var(--radius-md); background:var(--color-hover-wash); border:1px solid var(--color-glass-border); font-size:13.5px; }
   ul.user-list li .who{ display:flex; flex-direction:column; min-width:0; flex:1; }
   ul.user-list li .who b{ color:var(--ink); font-weight:600; font-size:13.5px; }
-  ul.user-list li .who .meta{ font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--muted); margin-top:2px; }
-  ul.user-list li .when{ font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--muted); white-space:nowrap; }
+  ul.user-list li .who .meta{ font-family:var(--font-mono); font-size:11px; color:var(--muted); margin-top:2px; }
+  ul.user-list li .when{ font-family:var(--font-mono); font-size:11px; color:var(--muted); white-space:nowrap; }
   .empty{ text-align:center; color:var(--muted); font-size:13.5px; padding:18px 8px; }
   /* Professional generic table — flat bordered surface, zebra rows, no card-per-row. */
   .table-shell{
     background:var(--color-surface-glass);
     border:1px solid var(--color-glass-border);
-    border-radius:var(--radius);
+    border-radius:var(--radius-lg);
+    backdrop-filter:var(--backdrop-blur);
+    -webkit-backdrop-filter:var(--backdrop-blur);
     overflow:hidden;
-    backdrop-filter:var(--backdrop-blur); -webkit-backdrop-filter:var(--backdrop-blur);
   }
-  table{ width:100%; border-collapse:collapse; }
-  thead th{ text-align:left; font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--color-text-secondary); background:var(--color-brand-subtle); padding:11px 14px; border-bottom:1px solid var(--color-border); }
-  tbody td{ padding:10px 14px; font-size:13px; border-bottom:1px solid var(--color-border); vertical-align:top; }
-  tbody tr:nth-child(even) td{ background:var(--color-hover-wash); }
+  table{ width:100%; border-collapse:collapse; background:transparent; }
+  thead th{ text-align:left; font-family:var(--font-mono); font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--color-text-secondary); background:transparent; padding:11px 14px; border-bottom:1px solid var(--color-glass-border); }
+  tbody td{ padding:10px 14px; font-size:13px; border-bottom:1px solid var(--color-glass-border); vertical-align:top; }
+  tbody tr:nth-child(even) td{ background:rgba(255, 255, 255, 0.05); }
+  [data-theme="light"] tbody tr:nth-child(even) td{ background:rgba(12, 14, 12, 0.03); }
   tbody tr:last-child td{border-bottom:none;}
-  tbody tr:hover td{ background:var(--color-bg-hover); }
-  td.ts{ font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--muted); white-space:nowrap; }
+  tbody tr:hover td{ background:var(--color-hover-wash); }
+  td.ts{ font-family:var(--font-mono); font-size:12px; color:var(--color-text-secondary); white-space:nowrap; }
   td.name{ font-weight:600; color:var(--ink); }
-  .end-session-btn{font-size:11px; padding:6px 9px; white-space:nowrap; color:var(--pencil-red);}
+  .end-session-btn{font-size:11px; padding:6px 9px; white-space:nowrap; color:var(--color-error-text);}
   @media (max-width: 640px) {
     table, tbody, tr, td { display: block; width: 100%; }
     thead { display: none; }
@@ -98,7 +93,7 @@
     tbody td::before {
       content: attr(data-label);
       display: block;
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: var(--font-mono);
       font-size: 10.5px;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -126,7 +121,6 @@
   <header>
     <div>
       <a href="index.html" class="back-link">← Personalized School Record Management System</a>
-      <p class="brand-eyebrow">Module · Master Only</p>
       <h1>Active Users</h1>
       <div class="session-strip" id="sessionStrip"></div>
     </div>
@@ -190,9 +184,9 @@
       </section>
     </div>
 
-    <h2 style="font-family:'Merriweather',serif; font-size:17px; color:var(--ink); margin:0 0 10px;">Online and recently offline</h2>
+    <h2 style="font-family:var(--font-display); font-size:17px; color:var(--ink); margin:0 0 10px;">Online and recently offline</h2>
     <div id="tableWrap"></div>
-    <h2 style="font-family:'Merriweather',serif; font-size:17px; color:var(--ink); margin:26px 0 10px;">Account activity · 30 days</h2>
+    <h2 style="font-family:var(--font-display); font-size:17px; color:var(--ink); margin:26px 0 10px;">Account activity · 30 days</h2>
     <div id="activityWrap"></div>
   </div>
 
@@ -277,7 +271,7 @@ function renderTable(rows){
       ${rows.map(r => `<tr>
         <td class="name" data-label="Name">${escapeHtml(r.name)}${r.isOwner ? ' <span class="role-pill master" style="font-size:9px; margin-left:4px;">Owner</span>' : ''}</td>
         <td data-label="Role">${escapeHtml(r.role)}</td>
-        <td data-label="Page" style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--muted);">${escapeHtml(r.page || '—')}</td>
+        <td data-label="Page" style="font-family:var(--font-mono); font-size:12px; color:var(--muted);">${escapeHtml(r.page || '—')}</td>
         <td data-label="Device / browser">${escapeHtml(r.device || 'Unknown device')} / ${escapeHtml(r.browser || 'Unknown browser')}</td>
         <td data-label="Account sessions">${Number(r.instanceCount || 1)}</td>
         <td class="ts" data-label="Last seen" title="${escapeHtml(fmtPHT(r.lastSeen))}">${fmtAgo(r.lastSeen)}</td>
