@@ -17,9 +17,9 @@
   var KEY = 'srms_theme';
 
   function getSystemPref() {
-    try {
-      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    } catch (e) { return 'light'; }
+    // Studio identity is dark-first: first visit lands on dark regardless
+    // of OS preference. The toggle still remembers light per device.
+    return 'dark';
   }
   function read() {
     try {
