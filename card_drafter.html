@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Card Drafter — Personalized School Record Management System</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -85,9 +85,9 @@ window.addEventListener('DOMContentLoaded', function(){
   pre.extract{white-space:pre-wrap; font-size:12px; max-height:220px; overflow:auto; background:var(--color-bg); border:1px solid var(--paper-line); border-radius:7px; padding:12px; margin-top:8px; line-height:1.5;}
   .status{font-size:12.5px; margin-top:10px; color:var(--muted);}
   .status.err{color:var(--pencil-red);}
-  .status.ok{color:var(--color-brand);}
+  .status.ok{color:var(--color-brand-text);}
   .progress-track{height:6px; background:var(--paper-line); border-radius:4px; overflow:hidden; margin-top:10px; display:none;}
-  .progress-fill{height:100%; background:var(--color-brand); width:0%; transition:width .25s ease; box-shadow:0 0 12px rgb(196 245 63 / .3);}
+  .progress-fill{height:100%; background:var(--color-brand); width:0%; transition:width .25s ease;}
   .card-item{border:1.5px solid var(--color-glass-border); border-radius:var(--radius-lg); padding:14px 16px; margin-top:10px; background:var(--color-surface-glass); backdrop-filter:var(--backdrop-blur-sm); -webkit-backdrop-filter:var(--backdrop-blur-sm); transition:border-color .12s ease, box-shadow .12s ease;}
   .card-item:hover{border-color:var(--color-glass-border-strong); box-shadow:var(--shadow-md);}
   .card-item.discarded{opacity:.4;}

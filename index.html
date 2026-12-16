@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Personalized School Record Management System</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <link rel="stylesheet" href="shared/design-tokens.css">
 <link rel="stylesheet" href="shared/components.css">
@@ -18,198 +18,199 @@
 <script src="shared/year-section.js"></script>
 <script>window.addEventListener('DOMContentLoaded',function(){if(window.lucide)window.lucide.createIcons();});</script>
 <style>
-  /* Page-specific layout only — colors / spacing / typography / shared
-     components come from shared/design-tokens.css and shared/components.css. */
+  /* Page-specific layout — colors / spacing / typography / shared components
+     come from shared/design-tokens.css and shared/components.css. */
   *{box-sizing:border-box;}
   body{
     margin:0;
-    background:var(--paper);
-    color:var(--graphite);
+    background:var(--color-bg);
+    color:var(--color-text-secondary);
     font-family:var(--font-sans);
     -webkit-font-smoothing:antialiased;
   }
-  .wrap{max-width:min(1440px, 96vw); margin:0 auto; padding:42px 28px 90px;}
-  .dashboard-layout{display:flex; flex-direction:column; gap:38px; align-items:stretch;}
-  .dashboard-sidebar{
-    min-width:0; width:100%; padding:0; border:0; display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    grid-template-areas:"ann-head rem-head" "ann-form rem-form" "ann-list rem-list";
-    align-items:start; gap:12px 24px;
-  }
-  .dashboard-sidebar > .section-toolbar:first-child{grid-area:ann-head;}
-  .dashboard-sidebar > .section-toolbar:nth-child(4){grid-area:rem-head;}
-  #annFormPanel{grid-area:ann-form;}
-  #remFormPanel{grid-area:rem-form;}
-  #annList{grid-area:ann-list;}
-  #remList{grid-area:rem-list;}
-  .dashboard-sidebar .section-toolbar{flex-direction:row; align-items:center; gap:8px;}
-  .dashboard-sidebar .ann-card{padding:16px 16px;}
-  .dashboard-sidebar .rem-row{grid-template-columns:1fr; gap:6px;}
-  .dashboard-main{min-width:0;}
-  @media (max-width:900px){
-    .dashboard-layout{gap:28px;}
-    .dashboard-sidebar{padding-right:0; border-right:none;}
-  }
   a{color:inherit;}
 
-  /* ---------- Hero / masthead — frosted glass panel, volt top rule ---------- */
+  /* ---------- Aurora backdrop — drifting light, the page's signature ---------- */
+  .aurora{position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none;}
+  .aurora::before,.aurora::after,.aurora .a3{content:""; position:absolute; border-radius:50%; filter:blur(90px);}
+  .aurora::before{
+    width:58vw; height:58vw; top:-22vw; left:-12vw;
+    background:radial-gradient(circle, rgba(13,148,136,.42), transparent 65%);
+    animation:drift-a 26s ease-in-out infinite alternate;
+  }
+  .aurora::after{
+    width:52vw; height:52vw; bottom:-26vw; right:-14vw;
+    background:radial-gradient(circle, rgba(180,83,9,.30), transparent 62%);
+    animation:drift-b 34s ease-in-out infinite alternate;
+  }
+  .aurora .a3{
+    width:40vw; height:40vw; top:28%; left:46%;
+    background:radial-gradient(circle, rgba(56,189,248,.15), transparent 60%);
+    animation:drift-a 42s ease-in-out infinite alternate-reverse;
+  }
+  @keyframes drift-a{from{transform:translate(0,0) scale(1);} to{transform:translate(7vw,5vh) scale(1.18);}}
+  @keyframes drift-b{from{transform:translate(0,0) scale(1);} to{transform:translate(-6vw,-4vh) scale(1.12);}}
+  [data-theme="light"] .aurora::before{background:radial-gradient(circle, rgba(13,148,136,.20), transparent 65%);}
+  [data-theme="light"] .aurora::after{background:radial-gradient(circle, rgba(217,119,6,.14), transparent 62%);}
+  [data-theme="light"] .aurora .a3{background:radial-gradient(circle, rgba(2,132,199,.09), transparent 60%);}
+  @media (prefers-reduced-motion:reduce){.aurora::before,.aurora::after,.aurora .a3{animation:none;}}
+
+  @keyframes rise{from{opacity:0; transform:translateY(12px);} to{opacity:1; transform:none;}}
+
+  .wrap{position:relative; z-index:1; max-width:1200px; margin:0 auto; padding:42px 28px 90px;}
+
+  /* ---------- Masthead ---------- */
   .masthead{
-    text-align:left; margin-bottom:24px;
-    padding:28px clamp(22px, 4.5vw, 56px);
+    display:flex; align-items:flex-end; justify-content:space-between; gap:18px; flex-wrap:wrap;
+    margin-bottom:20px; padding:24px clamp(20px,4vw,40px);
     border:1px solid var(--color-glass-border);
-    border-top:3px solid var(--color-brand);
+    border-top:3px solid var(--color-primary);
     border-radius:var(--radius-lg);
     background:var(--color-surface-glass);
     backdrop-filter:var(--backdrop-blur);
     -webkit-backdrop-filter:var(--backdrop-blur);
     position:relative; overflow:hidden;
+    animation:rise .5s cubic-bezier(.2,.9,.3,1) both;
   }
   h1{
-    font-family:var(--font-display); font-weight:800; font-size:clamp(28px,4.5vw,42px);
-    margin:0 0 12px; color:var(--color-text-primary); line-height:1.05; letter-spacing:-0.025em;
+    font-family:var(--font-display); font-weight:800; font-size:clamp(24px,4vw,34px);
+    margin:0 0 10px; color:var(--color-text-primary); line-height:1.08; letter-spacing:-.025em;
+  }
+  .mast-date{
+    font-family:var(--font-mono); font-size:11.5px; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--color-text-tertiary); padding-bottom:8px; text-align:right;
   }
   .id-strip{
-    display:inline-flex; align-items:center; gap:9px; margin-top:16px;
+    display:inline-flex; align-items:center; gap:9px;
     font-family:var(--font-mono); font-size:11px; color:var(--color-text-secondary);
     background:var(--color-bg); border:1px solid var(--color-border-strong); border-radius:999px;
-    padding:9px 15px; line-height:1.5;
+    padding:8px 14px; line-height:1.5;
   }
-  .id-strip .dot{width:7px; height:7px; border-radius:50%; background:var(--color-brand); box-shadow:var(--glow-brand);}
+  .id-strip .dot{width:7px; height:7px; border-radius:50%; background:var(--color-primary); box-shadow:var(--glow-primary);}
 
-  /* ---------- Module grid ---------- */
+  /* ---------- Today strip — live "what's now / next" bar ---------- */
+  .today-strip{
+    display:none;
+    border:1px solid var(--color-glass-border); border-left:4px solid var(--color-primary);
+    border-radius:var(--radius-lg);
+    background:var(--color-surface-glass); backdrop-filter:var(--backdrop-blur); -webkit-backdrop-filter:var(--backdrop-blur);
+    padding:18px 22px; margin-bottom:12px;
+    animation:rise .5s cubic-bezier(.2,.9,.3,1) .04s both;
+  }
+  .today-strip.show{display:block;}
+  .ts-eyebrow{
+    font-family:var(--font-mono); font-size:10.5px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--color-primary-text);
+  }
+  .ts-focus{display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-top:10px;}
+  .ts-badge{
+    font-family:var(--font-mono); font-size:10.5px; font-weight:600; text-transform:uppercase; letter-spacing:.06em;
+    padding:5px 12px; border-radius:999px; background:var(--color-bg-hover); color:var(--color-text-secondary);
+    border:1px solid var(--color-border-strong); white-space:nowrap;
+  }
+  .ts-badge.now{background:var(--color-error); color:var(--color-on-solid); border-color:var(--color-error);}
+  .ts-badge.next{background:var(--color-primary); color:var(--color-primary-on); border-color:var(--color-primary); box-shadow:var(--glow-primary);}
+  .ts-name{font-family:var(--font-display); font-weight:700; font-size:18px; color:var(--color-text-primary); letter-spacing:-.01em;}
+  .ts-code{font-family:var(--font-mono); font-size:11px; font-weight:500; color:var(--color-text-tertiary); margin-left:6px;}
+  .ts-timer-wrap{margin-left:auto; display:flex; align-items:baseline; gap:8px;}
+  .ts-timer{font-family:var(--font-mono); font-size:26px; font-weight:600; color:var(--color-primary); font-variant-numeric:tabular-nums; letter-spacing:.02em;}
+  .ts-timer-lbl{font-family:var(--font-mono); font-size:10.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--color-text-tertiary);}
+  .ts-chips{display:flex; gap:8px; overflow-x:auto; margin-top:14px; padding-bottom:2px; scrollbar-width:none;}
+  .ts-chips::-webkit-scrollbar{display:none;}
+  .ts-chip{
+    flex:none; display:inline-flex; align-items:center; gap:6px;
+    font-family:var(--font-mono); font-size:11px; color:var(--color-text-secondary);
+    background:var(--color-bg); border:1px solid var(--color-border); border-radius:999px;
+    padding:6px 12px; text-decoration:none; white-space:nowrap;
+    transition:border-color var(--transition-fast), color var(--transition-fast);
+  }
+  a.ts-chip:hover{border-color:var(--color-primary); color:var(--color-text-primary);}
+  .ts-chip.now{border-color:var(--color-primary); color:var(--color-primary-text); background:var(--color-primary-subtle);}
+  .ts-chip.none{border-style:dashed; color:var(--color-text-tertiary);}
+  @media (max-width:640px){.ts-timer-wrap{margin-left:0;}}
+
+  /* ---------- Bento module grid ---------- */
   .section-label{
     font-family:var(--font-mono); font-size:11px; letter-spacing:.12em;
-    text-transform:uppercase; color:var(--color-text-tertiary); margin:0 0 16px; padding:0 0 10px 2px;
+    text-transform:uppercase; color:var(--color-text-tertiary); margin:0 0 14px; padding:0 0 10px 2px;
     border-bottom:1px solid var(--color-border-strong);
   }
-  .modules{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-bottom:44px;}
+  .bento{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:30px; grid-auto-flow:dense;}
   .mod-card{
     background:var(--color-surface-glass);
     border:1px solid var(--color-glass-border);
-    border-radius:var(--radius-lg);
+    border-radius:var(--radius-xl);
     backdrop-filter:var(--backdrop-blur);
     -webkit-backdrop-filter:var(--backdrop-blur);
     padding:0; display:flex; flex-direction:column;
     text-decoration:none; color:inherit; position:relative; overflow:hidden;
-    transition:border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+    transition:border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+    animation:rise .5s cubic-bezier(.2,.9,.3,1) both;
   }
+  .bento .mod-card:nth-child(1){animation-delay:.10s;}
+  .bento .mod-card:nth-child(2){animation-delay:.14s;}
+  .bento .mod-card:nth-child(3){animation-delay:.18s;}
+  .bento .mod-card:nth-child(4){animation-delay:.22s;}
+  .bento .mod-card:nth-child(5){animation-delay:.26s;}
+  /* gradient border reveal on hover */
+  .mod-card::before{
+    content:""; position:absolute; inset:0; border-radius:inherit; padding:1px; pointer-events:none;
+    background:linear-gradient(135deg, rgba(45,212,191,.65), transparent 42%, rgba(251,191,36,.4));
+    -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor; mask-composite:exclude;
+    opacity:0; transition:opacity .2s ease;
+  }
+  .mod-card:hover::before{opacity:1;}
   .mod-card.live{cursor:pointer;}
-  .mod-card.live:hover{border-color:var(--color-brand); box-shadow:var(--glow-brand), var(--shadow-lg); transform:translateY(-3px);}
-  .mod-card.soon{opacity:.72; cursor:default;}
-  .mod-plaque{
-    background:var(--color-bg-hover); padding:16px 20px;
-    display:flex; align-items:center; justify-content:space-between; gap:10px;
-    border-bottom:1px solid var(--color-glass-border);
+  .mod-card.live:hover{border-color:var(--color-glass-border-strong); box-shadow:var(--glow-primary), var(--shadow-lg); transform:translateY(-3px);}
+  .mod-head{display:flex; align-items:center; justify-content:space-between; padding:16px 18px 0;}
+  .mod-num{font-family:var(--font-mono); font-weight:600; font-size:13px; color:var(--color-text-tertiary);}
+  .mod-icon{
+    display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px;
+    border:1px solid var(--color-border-strong); border-radius:var(--radius-md);
+    color:var(--color-primary); background:var(--color-tint); flex:none;
   }
-  .mod-card.soon .mod-plaque{background:var(--color-bg-hover);}
-  .mod-eyebrow{
-    font-family:var(--font-mono); font-size:10.5px; letter-spacing:.14em;
-    text-transform:uppercase; color:var(--color-brand);
-  }
-  .mod-num{ font-family:var(--font-mono); font-weight:600; font-size:14px; color:var(--color-text-tertiary); line-height:1; }
-  .mod-icon{display:inline-flex; align-items:center; justify-content:center; width:42px; height:42px; border:1px solid var(--color-border-strong); border-radius:var(--radius-md); color:var(--color-brand); background:var(--color-bg);}
   .mod-icon svg{width:20px; height:20px; stroke-width:1.8;}
-  .mod-body{ padding:20px 22px 22px; display:flex; flex-direction:column; flex-grow:1; }
-  .mod-title{
-    font-family:var(--font-display); font-size:18px; font-weight:800; color:var(--color-text-primary); margin:0 0 8px;
-    letter-spacing:-0.015em;
-  }
-  .mod-desc{font-size:13.5px; color:var(--color-text-secondary); line-height:1.7; margin:0 0 20px; flex-grow:1; overflow-wrap:anywhere;}
-  .mod-foot{display:flex; align-items:center; justify-content:space-between; gap:10px; padding-top:14px; border-top:1px solid var(--color-border); margin-top:auto;}
-  .mod-cta{
-    font-family:var(--font-mono); font-size:12px; font-weight:600; color:var(--color-brand-text);
-  }
-  .mod-card.live .mod-cta::after{content:" →"; }
-  .badge-soon{
-    font-family:var(--font-mono); font-size:10px; text-transform:uppercase; letter-spacing:.06em;
-    background:var(--color-accent-subtle); color:var(--color-accent-text); border-radius:20px; padding:5px 10px; white-space:nowrap;
-  }
-
-  /* ---------- Footer note ---------- */
-  .note-panel{
-    border:1px solid var(--color-glass-border); border-left:4px solid var(--color-brand); border-radius:var(--radius-lg); background:var(--color-surface-glass); backdrop-filter:var(--backdrop-blur); -webkit-backdrop-filter:var(--backdrop-blur); padding:18px 22px; font-size:13px; color:var(--color-text-secondary); line-height:1.75;
-  }
-  .note-panel strong{color:var(--color-text-primary);}
-  footer{text-align:center; color:var(--color-text-secondary); font-size:12px; margin-top:44px;}
-
+  .mod-body{padding:12px 18px 18px; display:flex; flex-direction:column; flex-grow:1;}
+  .mod-title{font-family:var(--font-display); font-size:17px; font-weight:800; color:var(--color-text-primary); margin:0 0 6px; letter-spacing:-.015em;}
+  .mod-desc{font-size:13px; color:var(--color-text-secondary); line-height:1.6; margin:0 0 14px; flex-grow:1; overflow-wrap:anywhere;}
+  .mod-foot{display:flex; align-items:center; justify-content:space-between; gap:10px; padding-top:12px; margin-top:12px; border-top:1px solid var(--color-border);}
+  .mod-cta{font-family:var(--font-mono); font-size:12px; font-weight:600; color:var(--color-primary-text);}
+  .mod-card.live .mod-cta::after{content:" \2192"; }
+  /* wide horizontal tiles */
+  .mod-card.wide{grid-column:span 2;}
+  .mod-card.wide .mod-body{flex-direction:row; align-items:center; gap:16px; padding:18px;}
+  .mod-card.wide .wide-text{flex:1; min-width:0;}
+  .mod-card.wide .mod-title{margin:0 0 4px;}
+  .mod-card.wide .mod-desc{margin:0; flex-grow:0;}
+  .mod-card.wide .mod-cta{flex:none; margin-left:auto;}
+  #scheduleCard{grid-column:span 2; grid-row:span 2;}
+  #studyHubCard{grid-column:span 2;}
+  @media (max-width:980px){.bento{grid-template-columns:repeat(2,minmax(0,1fr));}}
   @media (max-width:640px){
-    .wrap{padding:24px 14px 70px;}
-    .masthead{text-align:center; padding:32px 20px; border-radius:20px;}
-    .tagline{margin:0 auto;}
-    .modules{grid-template-columns:1fr;}
-    .dashboard-sidebar{grid-template-columns:minmax(0,1fr);grid-template-areas:"ann-head" "ann-form" "ann-list" "rem-head" "rem-form" "rem-list";gap:10px;}
+    .bento{grid-template-columns:1fr;}
+    #scheduleCard,#studyHubCard,.mod-card.wide{grid-column:auto; grid-row:auto;}
+    .mod-card.wide .mod-body{flex-direction:column; align-items:flex-start;}
+    .mod-card.wide .mod-cta{margin:10px 0 0;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .mod-card{transition:none;}
+    .mod-card.live:hover{transform:none;}
+    .mod-card,.masthead,.today-strip{animation:none;}
   }
 
-  /* ---------- Sign-in gate ---------- */
-  button{
-    font-family:var(--font-sans); font-weight:700; font-size:13.5px;
-    border-radius:7px; border:1px solid var(--color-border-strong); padding:10px 18px;
-    cursor:pointer; background:var(--color-brand); color:var(--color-brand-on); box-shadow:var(--glow-brand);
-    transition:transform .12s ease, opacity .15s ease, box-shadow .15s ease;
-  }
-  button:hover{transform:translateY(-1px); box-shadow:var(--glow-brand-strong);}
-  button:disabled{opacity:.5; cursor:not-allowed; transform:none; box-shadow:none;}
-  #signinPanel{
-    max-width:380px; margin:0 auto 52px; background:var(--color-surface-glass); border:1px solid var(--color-glass-border); border-radius:var(--radius-lg); backdrop-filter:var(--backdrop-blur); -webkit-backdrop-filter:var(--backdrop-blur); padding:28px 26px; text-align:center;
-  }
-  #signinPanel h2{font-family:var(--font-display); color:var(--ink); font-size:20px; margin:0 0 8px;}
-  #signinPanel p{color:var(--color-text-secondary); font-size:13px; line-height:1.55; margin:0 0 20px;}
-  #signinForm{display:flex; flex-direction:column; gap:12px;}
-  #idInput, #passInput{
-    font-family:var(--font-mono); font-size:15px; text-align:center; letter-spacing:.04em;
-    padding:11px 12px; border:1.5px solid var(--color-border); border-radius:7px; background:var(--color-bg-elevated); color:var(--ink);
-  }
-  #idInput:focus, #passInput:focus{outline:2px solid var(--color-brand-focus); outline-offset:1px; border-color:var(--color-brand-focus);}
-  #signinError{color:var(--color-error-text); font-size:12.5px; display:none;}
-  #signinNote{font-size:11.5px; color:var(--color-text-tertiary); margin-top:14px;}
+  /* ---------- Feed: announcements + reminders ---------- */
+  .feed{display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr); gap:18px; align-items:start; animation:rise .5s cubic-bezier(.2,.9,.3,1) .28s both;}
+  .feed-col{min-width:0;}
+  @media (max-width:900px){.feed{grid-template-columns:1fr;}}
 
-  .session-strip{
-    display:none; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap;
-    font-family:var(--font-mono); font-size:11.5px; color:var(--muted);
-    background:var(--paper); border:1px solid var(--color-border); border-radius:var(--radius-lg);
-    padding:7px 16px; margin:18px auto 0; width:fit-content;
-  }
-  .session-strip.show{display:inline-flex;}
-  .session-strip b{color:var(--ink); font-weight:600;}
-  .presence-warning{color:var(--color-accent-text); font-size:11px;}
-  .role-pill{
-    text-transform:uppercase; letter-spacing:.06em; font-size:10px; padding:3px 9px; border-radius:20px;
-  }
-  .role-pill.master{background:var(--color-brand-subtle); color:var(--color-brand);}
-  .role-pill.guest{background:var(--paper-line); color:var(--muted);}
-  .session-strip button{
-    background:transparent; color:var(--muted); border:1px solid var(--paper-line);
-    padding:5px 11px; font-size:11px; border-radius:16px;
-  }
-
-  #hubContent{display:none;}
-  #hubContent.show{display:block;}
-  #ownerMaintenancePanel{
-    display:none; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
-    margin:0 0 24px; padding:16px 20px; background:var(--color-surface-glass); border:1px solid var(--color-glass-border);
-    border-left:4px solid var(--color-brand); border-radius:var(--radius-lg);
-    backdrop-filter:var(--backdrop-blur); -webkit-backdrop-filter:var(--backdrop-blur);
-  }
-  #ownerMaintenancePanel.show{display:flex;}
-  #ownerMaintenancePanel h2{font-family:var(--font-display); font-size:16px; color:var(--color-text-primary); margin:0 0 4px;}
-  #ownerMaintenanceStatus{font-size:12.5px; color:var(--muted); margin:0;}
-
-  /* ---------- Shared button variants (mirrors scheduler module) ---------- */
-  .btn-primary{background:var(--color-brand); color:var(--color-brand-on); border:1px solid var(--color-brand); box-shadow:var(--glow-brand); font-weight:700;}
-  .btn-primary:hover{background:var(--color-brand-hover); box-shadow:var(--glow-brand-strong);}
-  .btn-highlight{background:var(--color-accent); border-color:var(--color-accent); color:var(--color-accent-on); font-weight:700;}
-  .btn-highlight:hover{background:var(--color-accent-hover);}
-  .btn-ghost{border-color:var(--color-border-strong); color:var(--color-text-secondary); background:var(--color-bg-elevated);}
-  .btn-text{border:none; background:none; padding:2px 6px; font-size:12.5px; text-decoration:underline; cursor:pointer;}
-
-  /* ---------- Announcements ---------- */
   .section-toolbar{display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; flex-wrap:wrap; gap:10px; padding-bottom:10px; border-bottom:2px solid var(--color-border-strong);}
   .section-toolbar h2{font-family:var(--font-display); font-size:19px; color:var(--ink); margin:0;}
   .ann-controls{display:flex; gap:8px; align-items:center; flex-wrap:wrap;}
   .ann-status{font-family:var(--font-mono); font-size:11px; color:var(--muted);}
 
   #tokenPanel{
-    background:var(--color-surface-glass); border:1px solid var(--color-glass-border); border-left:4px solid var(--color-brand); border-radius:var(--radius-lg);
+    background:var(--color-surface-glass); border:1px solid var(--color-glass-border); border-left:4px solid var(--color-primary); border-radius:var(--radius-lg);
     backdrop-filter:var(--backdrop-blur); -webkit-backdrop-filter:var(--backdrop-blur);
     padding:22px 24px; margin-bottom:22px; text-align:center;
   }
@@ -220,7 +221,7 @@
     font-family:var(--font-mono); font-size:13.5px; padding:10px 12px;
     border:1.5px solid var(--paper-line); border-radius:7px; background:var(--card); color:var(--ink);
   }
-  #tokenPanel input[type="password"]:focus{outline:2px solid var(--color-focus-ring); outline-offset:1px; border-color:var(--color-brand);}
+  #tokenPanel input[type="password"]:focus{outline:2px solid var(--color-focus-ring); outline-offset:1px; border-color:var(--color-primary);}
 
   .ann-panel{
     display:none; background:var(--color-surface-glass); border:1px solid var(--color-glass-border); border-radius:var(--radius-lg);
@@ -236,7 +237,7 @@
     border:1.5px solid var(--paper-line); border-radius:7px; background:var(--card); color:var(--ink);
     margin-bottom:14px; resize:vertical;
   }
-  .ann-panel input[type="text"]:focus, .ann-panel input[type="datetime-local"]:focus, .ann-panel textarea:focus{outline:2px solid var(--color-focus-ring); outline-offset:1px; border-color:var(--color-brand);}
+  .ann-panel input[type="text"]:focus, .ann-panel input[type="datetime-local"]:focus, .ann-panel textarea:focus{outline:2px solid var(--color-focus-ring); outline-offset:1px; border-color:var(--color-primary);}
   .ann-panel .actions{display:flex; gap:10px; flex-wrap:wrap;}
   .field-row-2{display:grid; grid-template-columns:1fr 1fr; gap:16px; align-items:end;}
   @media (max-width:520px){ .field-row-2{grid-template-columns:1fr;} }
@@ -261,14 +262,14 @@
   }
   .rem-importance.low{background:var(--paper-line); color:var(--muted);}
   .rem-importance.medium{background:var(--color-accent-subtle); color:var(--color-accent-text); border:1px solid var(--color-accent);}
-  .rem-importance.high{background:var(--pencil-red); color:var(--color-on-solid);}
+  .rem-importance.high{background:var(--color-error); color:var(--color-on-solid);}
   .rem-actions{display:flex; gap:4px;}
   .rem-actions button{padding:5px 8px; font-size:12px; border-radius:5px;}
   @media (max-width:560px){
     .rem-row{grid-template-columns:1fr; gap:6px;}
   }
 
-  .ann-list{display:flex; flex-direction:column; gap:14px; margin-bottom:44px; max-height:520px; overflow-y:auto; overscroll-behavior:contain; padding-right:4px;}
+  .ann-list{display:flex; flex-direction:column; gap:14px; max-height:560px; overflow-y:auto; overscroll-behavior:contain; padding-right:4px;}
   .ann-card{
     background:var(--color-surface-glass); border:1px solid var(--color-glass-border); border-radius:var(--radius-lg);
     backdrop-filter:var(--backdrop-blur); -webkit-backdrop-filter:var(--backdrop-blur);
@@ -283,23 +284,95 @@
   }
   .ann-badge.pinned{background:var(--color-accent); color:var(--color-accent-on);}
   .ann-badge.expired{background:var(--color-bg-active); color:var(--muted);}
-  .ann-badge.expiring{background:var(--color-brand-subtle); color:var(--color-brand);}
+  .ann-badge.expiring{background:var(--color-brand-subtle); color:var(--color-brand-text);}
   .ann-card h3{font-family:var(--font-display); font-size:17px; color:var(--ink); margin:0 0 8px;}
   .ann-card p{font-size:13.5px; color:var(--graphite); line-height:1.6; margin:0 0 14px; white-space:pre-wrap;}
   .ann-foot{
     display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
     border-top:1px dashed var(--paper-line); padding-top:10px;
   }
-  .ann-attrib{
-    font-family:var(--font-mono); font-size:11px; color:var(--muted);
-  }
+  .ann-attrib{font-family:var(--font-mono); font-size:11px; color:var(--muted);}
   .ann-attrib b{color:var(--ink); font-weight:600;}
   .ann-actions{display:flex; gap:6px;}
   .ann-empty{color:var(--muted); font-size:13.5px; padding:18px 4px; text-align:center;}
   .ann-toggle-btn{ display:block; width:100%; margin-top:4px; padding:10px; font-size:12.5px; border-color:var(--color-border); color:var(--color-text-secondary); background:var(--color-bg-elevated); }
   .ann-toggle-btn:hover{ color:var(--color-text-primary); border-color:var(--color-border-strong); }
-  .mod-card.live:hover{border-color:var(--color-brand);}
-  @media (prefers-reduced-motion:reduce){.mod-card{transition:none}.mod-card.live:hover{transform:none}}
+
+  /* ---------- Footer note ---------- */
+  .note-panel{
+    border:1px solid var(--color-glass-border); border-left:4px solid var(--color-accent); border-radius:var(--radius-lg); background:var(--color-surface-glass); backdrop-filter:var(--backdrop-blur); -webkit-backdrop-filter:var(--backdrop-blur); padding:18px 22px; font-size:13px; color:var(--color-text-secondary); line-height:1.75; margin-top:30px;
+  }
+  .note-panel strong{color:var(--color-text-primary);}
+  footer{text-align:center; color:var(--color-text-secondary); font-size:12px; margin-top:44px;}
+
+  @media (max-width:640px){
+    .wrap{padding:24px 14px 70px;}
+    .masthead{padding:24px 20px;}
+    .mast-date{display:none;}
+  }
+
+  /* ---------- Sign-in gate ---------- */
+  button{
+    font-family:var(--font-sans); font-weight:700; font-size:13.5px;
+    border-radius:7px; border:1px solid var(--color-border-strong); padding:10px 18px;
+    cursor:pointer; background:var(--color-brand); color:var(--color-brand-on); box-shadow:var(--glow-primary);
+    transition:transform .12s ease, opacity .15s ease, box-shadow .15s ease;
+  }
+  button:hover{transform:translateY(-1px); box-shadow:var(--glow-primary-strong);}
+  button:disabled{opacity:.5; cursor:not-allowed; transform:none; box-shadow:none;}
+  #signinPanel{
+    max-width:400px; margin:0 auto 52px; background:var(--color-surface-glass); border:1px solid var(--color-glass-border); border-radius:var(--radius-lg); backdrop-filter:var(--backdrop-blur); -webkit-backdrop-filter:var(--backdrop-blur); padding:28px 26px; text-align:center;
+    animation:rise .5s cubic-bezier(.2,.9,.3,1) .04s both;
+  }
+  #signinPanel h2{font-family:var(--font-display); color:var(--ink); font-size:20px; margin:0 0 8px;}
+  #signinPanel p{color:var(--color-text-secondary); font-size:13px; line-height:1.55; margin:0 0 20px;}
+  #signinForm{display:flex; flex-direction:column; gap:12px;}
+  #idInput, #passInput{
+    font-family:var(--font-mono); font-size:15px; text-align:center; letter-spacing:.04em;
+    padding:11px 12px; border:1.5px solid var(--color-border); border-radius:7px; background:var(--color-bg-elevated); color:var(--ink);
+  }
+  #idInput:focus, #passInput:focus{outline:2px solid var(--color-focus-ring); outline-offset:1px; border-color:var(--color-focus-ring);}
+  #signinError{color:var(--color-error-text); font-size:12.5px; display:none;}
+  #signinNote{font-size:11.5px; color:var(--color-text-tertiary); margin-top:14px;}
+
+  .session-strip{
+    display:none; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap;
+    font-family:var(--font-mono); font-size:11.5px; color:var(--muted);
+    background:var(--paper); border:1px solid var(--color-border); border-radius:var(--radius-lg);
+    padding:7px 16px; margin:14px auto 0; width:fit-content;
+  }
+  .session-strip.show{display:inline-flex;}
+  .session-strip b{color:var(--ink); font-weight:600;}
+  .presence-warning{color:var(--color-accent-text); font-size:11px;}
+  .role-pill{
+    text-transform:uppercase; letter-spacing:.06em; font-size:10px; padding:3px 9px; border-radius:20px;
+  }
+  .role-pill.master{background:var(--color-brand-subtle); color:var(--color-brand-text);}
+  .role-pill.guest{background:var(--paper-line); color:var(--muted);}
+  .session-strip button{
+    background:transparent; color:var(--muted); border:1px solid var(--paper-line);
+    padding:5px 11px; font-size:11px; border-radius:16px;
+  }
+
+  #hubContent{display:none;}
+  #hubContent.show{display:block;}
+  #ownerMaintenancePanel{
+    display:none; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+    margin:0 0 24px; padding:16px 20px; background:var(--color-surface-glass); border:1px solid var(--color-glass-border);
+    border-left:4px solid var(--color-primary); border-radius:var(--radius-lg);
+    backdrop-filter:var(--backdrop-blur); -webkit-backdrop-filter:var(--backdrop-blur);
+  }
+  #ownerMaintenancePanel.show{display:flex;}
+  #ownerMaintenancePanel h2{font-family:var(--font-display); font-size:16px; color:var(--color-text-primary); margin:0 0 4px;}
+  #ownerMaintenanceStatus{font-size:12.5px; color:var(--muted); margin:0;}
+
+  .btn-primary{background:var(--color-brand); color:var(--color-brand-on); border:1px solid var(--color-brand); box-shadow:var(--glow-primary); font-weight:700;}
+  .btn-primary:hover{background:var(--color-brand-hover); box-shadow:var(--glow-primary-strong);}
+  .btn-highlight{background:var(--color-accent); border-color:var(--color-accent); color:var(--color-accent-on); font-weight:700;}
+  .btn-highlight:hover{background:var(--color-accent-hover);}
+  .btn-ghost{border-color:var(--color-border-strong); color:var(--color-text-secondary); background:var(--color-bg-elevated);}
+  .btn-text{border:none; background:none; padding:2px 6px; font-size:12.5px; text-decoration:underline; cursor:pointer;}
+
   .welcome-toast{
     position:fixed; z-index:var(--z-toast); left:50%; top:50%; width:min(440px, calc(100vw - 32px));
     display:grid; grid-template-columns:44px 1fr 30px; align-items:center; gap:14px;
@@ -313,7 +386,7 @@
   .welcome-toast.show{opacity:1; visibility:visible; transform:translate(-50%, -50%) scale(1);}
   .welcome-toast-icon{
     display:grid; place-items:center; width:44px; height:44px; border-radius:var(--radius-md);
-    color:var(--color-brand); background:var(--color-brand-subtle); font-size:23px;
+    color:var(--color-brand-text); background:var(--color-brand-subtle); font-size:23px;
   }
   .welcome-toast-message{margin:0; font-size:15px; font-weight:600; line-height:1.6; overflow-wrap:anywhere;}
   .welcome-toast-message strong{color:var(--color-brand-text); font-weight:700;}
@@ -328,6 +401,7 @@
 </style>
 </head>
 <body>
+<div class="aurora" aria-hidden="true"><span class="a3"></span></div>
 <button id="themeToggleBtn" class="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme"></button>
 <div id="welcomeToast" class="welcome-toast" role="status" aria-live="polite" aria-atomic="true">
   <span class="welcome-toast-icon" aria-hidden="true"></span>
@@ -339,7 +413,22 @@
   <div class="masthead">
     <h1>School Record<br>Management System</h1>
     <div class="id-strip"><span class="dot"></span>Sign in with your DFCAMCLP School ID<!--accessible from any device--></div>
+    <div class="mast-date" id="mastDate"></div>
     <div class="session-strip" id="sessionStrip"></div>
+  </div>
+
+  <div class="today-strip" id="todayStrip" aria-live="polite">
+    <p class="ts-eyebrow" id="tsEyebrow">Today</p>
+    <div class="ts-focus">
+      <span class="ts-badge" id="tsBadge">Loading schedule…</span>
+      <span class="ts-name" id="tsName">&nbsp;</span>
+      <span class="ts-code" id="tsCode"></span>
+      <div class="ts-timer-wrap">
+        <span class="ts-timer" id="tsTimer"></span>
+        <span class="ts-timer-lbl" id="tsTimerLbl"></span>
+      </div>
+    </div>
+    <div class="ts-chips" id="tsChips"></div>
   </div>
 
   <div id="signinPanel">
@@ -386,35 +475,34 @@
   <div class="dashboard-layout">
   <div class="dashboard-main">
   <p class="section-label">Modules</p>
-  <div class="modules">
-    <a href="subject_scheduler_dashboard.html" class="mod-card live">
-      <div class="mod-plaque"><span class="mod-icon" aria-hidden="true"><i data-lucide="calendar-days"></i></span><span class="mod-num">01</span></div>
+  <div class="bento">
+    <a href="subject_scheduler_dashboard.html" class="mod-card live" id="scheduleCard">
+      <div class="mod-head"><span class="mod-icon" aria-hidden="true"><i data-lucide="calendar-days"></i></span><span class="mod-num">01</span></div>
       <div class="mod-body"><h2 class="mod-title">Weekly Schedule</h2><p class="mod-desc">Your weekly class schedule — professors, rooms, Classroom and Meet links, plus a live "today" view of what's now and next.</p><div class="mod-foot"><span class="mod-cta">Open module</span></div></div>
     </a>
-    <a href="flashcards.html" class="mod-card live">
-      <div class="mod-plaque"><span class="mod-icon" aria-hidden="true"><i data-lucide="layers-3"></i></span><span class="mod-num">02</span></div>
+    <a href="flashcards.html" class="mod-card live" id="studyHubCard">
+      <div class="mod-head"><span class="mod-icon" aria-hidden="true"><i data-lucide="layers-3"></i></span><span class="mod-num">02</span></div>
       <div class="mod-body"><h2 class="mod-title">Study Hub</h2><p class="mod-desc">Five ways to drill a deck — front/back flashcards, multiple choice, typed answers, match-the-pairs, and a 60-second speed round. Masters build the decks; anyone signed in can study them.</p><div class="mod-foot"><span class="mod-cta">Open module</span></div></div>
     </a>
-    <a href="card_drafter.html" class="mod-card live" id="cardDrafterCard" style="display:none;">
-      <div class="mod-plaque"><span class="mod-icon" aria-hidden="true"><i data-lucide="files"></i></span><span class="mod-num">03</span></div>
+    <a href="card_drafter.html" class="mod-card live wide" id="cardDrafterCard" style="display:none;">
+      <div class="mod-head"><span class="mod-icon" aria-hidden="true"><i data-lucide="files"></i></span><span class="mod-num">03</span></div>
       <div class="mod-body"><h2 class="mod-title">Card Drafter</h2><p class="mod-desc">Build cards from class materials with local keyword extraction, structured imports, or optional AI drafting. Masters can push approved cards straight into the shared Study Hub deck.</p><div class="mod-foot"><span class="mod-cta">Open module</span></div></div>
     </a>
-    <a href="audit_log.html" class="mod-card live" id="auditLogCard" style="display:none;">
-      <div class="mod-plaque"><span class="mod-icon" aria-hidden="true"><i data-lucide="shield-check"></i></span><span class="mod-num">04</span></div>
+    <a href="audit_log.html" class="mod-card live wide" id="auditLogCard" style="display:none;">
+      <div class="mod-head"><span class="mod-icon" aria-hidden="true"><i data-lucide="shield-check"></i></span><span class="mod-num">04</span></div>
       <div class="mod-body"><h2 class="mod-title">Audit Log</h2><p class="mod-desc">Read-only history of sign-ins and changes made across the system. Visible only to the account owner.</p><div class="mod-foot"><span class="mod-cta">Open module</span></div></div>
     </a>
-    <a href="active_users.html" class="mod-card live" id="activeUsersCard" style="display:none;">
-      <div class="mod-plaque"><span class="mod-icon" aria-hidden="true"><i data-lucide="activity"></i></span><span class="mod-num">05</span></div>
+    <a href="active_users.html" class="mod-card live wide" id="activeUsersCard" style="display:none;">
+      <div class="mod-head"><span class="mod-icon" aria-hidden="true"><i data-lucide="activity"></i></span><span class="mod-num">05</span></div>
       <div class="mod-body"><h2 class="mod-title">Active Users</h2><p class="mod-desc">Live list of everyone currently signed in and active in any module, with their most recent page. Visible only to the account owner.</p><div class="mod-foot"><span class="mod-cta">Open module</span></div></div>
     </a>
   </div>
   </div>
   <aside class="dashboard-sidebar">
-
-  <div class="section-toolbar">
-    <p class="section-label" style="margin:0;">Announcements</p>
-    <div class="ann-controls" id="annControls"></div>
-  </div>
+  <div class="feed">
+    <div class="feed-col">
+      <p class="section-label">Announcements</p>
+      <div class="section-toolbar"><div class="ann-controls" id="annControls"></div></div>
 
   <div class="ann-panel" id="annFormPanel">
     <h3 id="annFormTitle">New announcement</h3>
@@ -444,9 +532,10 @@
   <div class="ann-list" id="annList">
     <div class="ann-empty">Loading announcements…</div>
   </div>
-
-  <div class="section-toolbar" style="margin-top:36px;">
-    <p class="section-label" style="margin:0;">Reminders</p>
+    </div>
+    <div class="feed-col">
+      <p class="section-label">Reminders</p>
+      <div class="section-toolbar">
     <button class="btn-highlight" id="remAddToggleBtn" style="display:none;">+ Add reminder</button>
   </div>
 
@@ -488,8 +577,9 @@
   <div class="rem-list" id="remList">
     <div class="ann-empty">Loading reminders…</div>
   </div>
-
-  </aside>
+    </div>
+  </div>
+</aside>
   </div>
 
   <div class="note-panel">
@@ -1524,6 +1614,144 @@ document.getElementById('signinForm').addEventListener('submit', async (e) => {
   }
   const existing = getSession();
   if(existing) renderSignedIn(existing);
+})();
+</script>
+
+<script>
+/* ---------------- Today strip (view-only live schedule glance) ----------
+ * Reads the same Subject_Scheduler.xlsx workbook the sign-in already
+ * fetched (cachedWorkbook) — no extra network request. Purely presentational:
+ * it shows the current/next class and a countdown, mirroring the scheduler
+ * module's logic in miniature. Filters by the signed-in user's Year-Section
+ * so guests see only their own classes; Masters see everything.
+ */
+(function(){
+  const DAYS2 = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+  function t2m(t){ if(!t) return 0; const p=String(t).split(':'); return (parseInt(p[0],10)||0)*60+(parseInt(p[1],10)||0); }
+  function normTime(v){
+    if(v===undefined||v===null||v==='') return '';
+    if(typeof v==='number'){ const total=Math.round(v*24*60); return String(Math.floor(total/60)%24).padStart(2,'0')+':'+String(total%60).padStart(2,'0'); }
+    const str=String(v).trim();
+    let m=str.match(/^(\d{1,2}):(\d{2})\s*(AM|PM|am|pm)$/);
+    if(m){ let h=parseInt(m[1],10); if(m[3].toUpperCase()==='PM'&&h!==12)h+=12; if(m[3].toUpperCase()==='AM'&&h===12)h=0; return String(h).padStart(2,'0')+':'+m[2]; }
+    m=str.match(/^(\d{1,2}):(\d{2})$/);
+    return m ? String(m[1]).padStart(2,'0')+':'+m[2] : str;
+  }
+  function esc(s){ return (s||'').toString().replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+  function fmtT(t){
+    if(!t) return '';
+    const [h,m]=t.split(':').map(Number);
+    const ap=h>=12?'PM':'AM', h12=((h+11)%12)+1;
+    return h12+':'+String(m).padStart(2,'0')+' '+ap;
+  }
+
+  let stripInterval = null;
+
+  function updateStrip(){
+    const strip = document.getElementById('todayStrip');
+    if(!strip) return;
+    // Wait for the sign-in JS to have loaded the workbook; try again shortly.
+    if(typeof cachedWorkbook === 'undefined' || !cachedWorkbook || typeof XLSX === 'undefined'){
+      setTimeout(updateStrip, 1500);
+      return;
+    }
+    const ws = cachedWorkbook.Sheets['Subject_Scheduler'];
+    if(!ws){ strip.classList.remove('show'); return; }
+    const aoa = XLSX.utils.sheet_to_json(ws, {header:1, defval:''});
+    let hIdx = aoa.findIndex(r => r[0] === 'Subject Code');
+    if(hIdx === -1) hIdx = 0;
+    const ysIdx = (aoa[hIdx]||[]).findIndex(h => /^year[\s_-]*section$/i.test(String(h).trim()));
+    const subs = aoa.slice(hIdx+1)
+      .filter(r => r.some(c => c!==undefined && c!==''))
+      .map(r => ({ code:r[0]||'', name:r[1]||'', day:String(r[3]||'').trim(), start:normTime(r[4]), end:normTime(r[5]),
+                   ys: ysIdx>=0 ? String(r[ysIdx]==null?'':r[ysIdx]).trim() : '' }));
+    // Year-section filter mirrors the scheduler module (Masters see all).
+    let userYS = '';
+    try{
+      const s = JSON.parse(sessionStorage.getItem('srms_session')||'null');
+      if(s && s.role!=='Master') userYS = s.yearSection || '';
+    }catch(e){}
+    let pool = subs;
+    if(userYS && typeof window.SRMS !== 'undefined' && window.SRMS.yearSection){
+      const up = window.SRMS.yearSection.parse(userYS);
+      pool = subs.filter(x => window.SRMS.yearSection.matches(up, x.ys));
+    }
+    const now = new Date();
+    const nowName = DAYS2[now.getDay()===0?6:now.getDay()-1];
+    const nowMin = now.getHours()*60 + now.getMinutes() + now.getSeconds()/60;
+    const todays = pool.filter(s => s.day === nowName && s.start).sort((a,b)=>t2m(a.start)-t2m(b.start));
+
+    const badge = document.getElementById('tsBadge');
+    const nameEl = document.getElementById('tsName');
+    const codeEl = document.getElementById('tsCode');
+    const timerEl = document.getElementById('tsTimer');
+    const timerLbl = document.getElementById('tsTimerLbl');
+    const chips = document.getElementById('tsChips');
+    const eyebrow = document.getElementById('tsEyebrow');
+    if(eyebrow) eyebrow.textContent = 'Today · ' + now.toLocaleDateString(undefined, {weekday:'long', month:'long', day:'numeric'});
+
+    // Find current + next class (today), like the scheduler hero.
+    const ongoing = todays.find(s => nowMin >= t2m(s.start) && nowMin < t2m(s.end));
+    const upcoming = todays.find(s => t2m(s.start) > nowMin);
+    if(!stripInterval){ stripInterval = setInterval(updateStrip, 30000); }
+
+    if(ongoing){
+      strip.classList.add('show');
+      badge.className = 'ts-badge now'; badge.textContent = 'In progress';
+      nameEl.textContent = ongoing.name || ongoing.code;
+      codeEl.textContent = (ongoing.code ? ongoing.code + ' · ' : '') + fmtT(ongoing.start) + '–' + fmtT(ongoing.end);
+      const endMin = t2m(ongoing.end);
+      const rem = Math.max(0, Math.floor(endMin - nowMin));
+      timerEl.textContent = (rem>=60 ? Math.floor(rem/60)+'m ' : '') + (rem%60) + 'm';
+      timerLbl.textContent = 'left in class';
+      chips.innerHTML = todays.map(s => {
+        const on = s===ongoing;
+        return '<span class="ts-chip'+(on?' now':'')+'">'+esc(fmtT(s.start))+' · '+esc(s.name||s.code)+'</span>';
+      }).join('');
+    } else if(upcoming){
+      strip.classList.add('show');
+      badge.className = 'ts-badge next'; badge.textContent = 'Next up';
+      nameEl.textContent = upcoming.name || upcoming.code;
+      codeEl.textContent = (upcoming.code ? upcoming.code + ' · ' : '') + fmtT(upcoming.start) + '–' + fmtT(upcoming.end);
+      const diff = Math.max(0, Math.floor(t2m(upcoming.start) - nowMin));
+      timerEl.textContent = diff>=60 ? Math.floor(diff/60)+'h '+String(diff%60).padStart(2,'0')+'m' : diff+'m';
+      timerLbl.textContent = 'until class';
+      chips.innerHTML = todays.map(s => {
+        const nx = s===upcoming;
+        return '<span class="ts-chip'+(nx?' now':'')+'">'+esc(fmtT(s.start))+' · '+esc(s.name||s.code)+'</span>';
+      }).join('');
+    } else if(todays.length){
+      strip.classList.add('show');
+      badge.className = 'ts-badge'; badge.textContent = 'Done for today';
+      nameEl.textContent = todays[todays.length-1].name || todays[todays.length-1].code;
+      codeEl.textContent = fmtT(todays[todays.length-1].start)+'–'+fmtT(todays[todays.length-1].end);
+      timerEl.textContent = ''; timerLbl.textContent = '';
+      chips.innerHTML = todays.map(s => '<span class="ts-chip">'+esc(fmtT(s.start))+' · '+esc(s.name||s.code)+'</span>').join('');
+    } else {
+      // No classes today — show tomorrow's first class if any, else hide.
+      let nextName = null, nextDay = null;
+      for(let i=1;i<=7 && !nextName;i++){
+        const d = DAYS2[(now.getDay()===0?6:now.getDay()-1)+i > 6 ? (now.getDay()===0?6:now.getDay()-1)+i-7 : (now.getDay()===0?6:now.getDay()-1)+i];
+        const first = pool.filter(s => s.day===d && s.start).sort((a,b)=>t2m(a.start)-t2m(b.start))[0];
+        if(first){ nextName=first; nextDay=d; }
+      }
+      if(nextName){
+        strip.classList.add('show');
+        badge.className = 'ts-badge'; badge.textContent = 'Next class';
+        nameEl.textContent = nextName.name || nextName.code;
+        codeEl.textContent = nextDay + ' · ' + fmtT(nextName.start) + '–' + fmtT(nextName.end);
+        timerEl.textContent = ''; timerLbl.textContent = '';
+        chips.innerHTML = '';
+      } else {
+        strip.classList.remove('show');
+      }
+    }
+  }
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', updateStrip);
+  } else {
+    updateStrip();
+  }
 })();
 </script>
 </body>

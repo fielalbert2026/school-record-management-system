@@ -1,13 +1,11 @@
 /* ==========================================================================
    DFCAMCLP Design System — Shared Components
-   Shared UI primitives for the SRMS project. Page-specific styles live
-   in each HTML file's <style> block; only true cross-page patterns go here.
+   Modern, glassmorphism-first components for the SRMS project.
+   Page-specific styles live in each HTML file's <style> block.
    ========================================================================== */
 
 /* ---- Frosted glass utilities ----
-   Panels composed from the shared glass tokens — translucent fill + real
-   backdrop blur. On file:// or browsers without backdrop-filter the fill
-   still renders (72% opaque), so text stays readable without the blur. */
+   Real backdrop blur + translucent surfaces. Falls back gracefully. */
 .glass {
   background: var(--color-surface-glass);
   border: 1px solid var(--color-glass-border);
@@ -62,27 +60,30 @@
 }
 .glass-table table { background: transparent; }
 .glass-table thead th { background: transparent; }
-.glass-table tbody tr:nth-child(even) td { background: rgba(255, 255, 255, 0.08); }
-[data-theme="light"] .glass-table tbody tr:nth-child(even) td { background: rgba(12, 14, 12, 0.08); }
+.glass-table tbody tr:nth-child(even) td { background: rgba(255, 255, 255, 0.06); }
+[data-theme="light"] .glass-table tbody tr:nth-child(even) td { background: rgba(12, 14, 14, 0.04); }
 .glass-input {
-  background: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.08);
   border: 1px solid var(--color-glass-border);
   border-radius: var(--radius-sm);
   backdrop-filter: var(--backdrop-blur-sm);
   -webkit-backdrop-filter: var(--backdrop-blur-sm);
 }
-[data-theme="dark"] .glass-input,
-:root:not([data-theme="light"]) .glass-input {
-  background: rgba(16, 18, 22, 0.5);
+[data-theme="light"] .glass-input {
+  background: rgba(12, 14, 14, 0.05);
 }
 .glass-input:focus {
-  border-color: var(--color-brand);
+  border-color: var(--color-primary);
+  box-shadow: var(--focus-ring);
 }
-/* Reduced motion / no-blur fallback: solid surface, no blur cost. */
+
+/* Reduced motion / no-blur fallback */
 @media (prefers-reduced-motion: reduce) {
   .glass, .glass-panel, .glass-panel-sm, .glass-panel-lg, .glass-card, .glass-table, .glass-input {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
+    background: var(--color-bg-elevated);
+    border-color: var(--color-border);
   }
 }
 @supports not (backdrop-filter: blur(1px)) {
@@ -92,8 +93,7 @@
   }
 }
 
-/* ---- Display headings — studio signature ----
-   Heavy, tight-tracked sans. Pages set their own sizes; this sets the voice. */
+/* ---- Display headings — clean, geometric ---- */
 h1, .display {
   font-family: var(--font-display);
   font-weight: 800;
@@ -109,12 +109,11 @@ h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; }
 }
 
 /* ---- Reset-ish for buttons (consistent across pages) ----
-   Studio style: uppercase-feel weight, no lift on hover. Inheriting
-   font-size keeps iOS Safari from zooming the page when a button is tapped. */
+   Minimum 44px touch targets. Inheriting font-size prevents iOS zoom. */
 button {
   font-family: var(--font-sans);
-  font-weight: 700;
-  font-size: 14px;
+  font-weight: 600;
+  font-size: 13.5px;
   letter-spacing: 0.01em;
   border-radius: var(--radius-sm);
   border: 1px solid var(--color-border-strong);
@@ -128,22 +127,24 @@ button {
 button:hover:not(:disabled) { background: var(--color-bg-hover); border-color: var(--color-border-input); }
 button:disabled { opacity: 0.45; cursor: not-allowed; }
 button:focus-visible, .btn:focus-visible {
-  outline: 2px solid var(--color-focus-ring);
+  outline: 2px solid var(--color-border-focus);
   outline-offset: 2px;
   border-radius: var(--radius-sm);
 }
 
 /* ---- .btn variants ----
    44px minimum on touch devices for every small variant (WCAG target size).
-   .btn-primary is the volt moment: solid lime with the studio glow. */
-.btn-primary { background: var(--color-brand); color: var(--color-brand-on); border-color: var(--color-brand); box-shadow: var(--glow-brand); }
-.btn-primary:hover:not(:disabled) { background: var(--color-brand-hover); border-color: var(--color-brand-hover); box-shadow: var(--glow-brand-strong); }
+   .btn-primary is the teal moment with a subtle glow. */
+.btn-primary { background: var(--color-primary); color: var(--color-primary-on); border-color: var(--color-primary); box-shadow: var(--glow-primary); }
+.btn-primary:hover:not(:disabled) { background: var(--color-primary-hover); border-color: var(--color-primary-hover); box-shadow: var(--glow-primary-strong); }
 .btn-ghost { border-color: var(--color-border-strong); color: var(--color-text-secondary); background: transparent; }
 .btn-ghost:hover:not(:disabled) { background: var(--color-bg-hover); color: var(--color-text-primary); }
 .btn-highlight { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-on); }
 .btn-highlight:hover:not(:disabled) { background: var(--color-accent-hover); border-color: var(--color-accent-hover); }
 .btn-danger { border-color: var(--color-error); color: var(--color-error); background: transparent; }
 .btn-danger:hover:not(:disabled) { background: var(--color-error-subtle); }
+.btn-success { background: var(--color-success); color: var(--color-success-text); border-color: var(--color-success); box-shadow: var(--glow-primary); }
+.btn-success:hover:not(:disabled) { background: var(--color-success-hover); border-color: var(--color-success-hover); }
 .btn-sm { padding: 5px 10px; font-size: 12.5px; }
 .btn-text { border: none; background: none; padding: 2px 6px; font-size: 12.5px; text-decoration: underline; color: inherit; }
 .btn-icon { padding: 6px 10px; }
@@ -152,8 +153,7 @@ button:focus-visible, .btn:focus-visible {
 }
 
 /* ---- Inputs (real focus ring, not outline:none) ----
-   16px font on touch devices: smaller triggers iOS Safari's focus auto-zoom.
-   Studio detail: the focused field picks up a faint volt wash. */
+   16px font on touch devices: smaller triggers iOS Safari's focus auto-zoom. */
 input[type="text"], input[type="password"], input[type="email"], input[type="search"],
 input[type="number"], input[type="datetime-local"], input[type="file"], select, textarea {
   font-family: var(--font-sans);
@@ -174,9 +174,9 @@ input[type="number"], input[type="datetime-local"], input[type="file"], select, 
   }
 }
 input:focus, select:focus, textarea:focus, input[type="file"]:focus {
-  outline: 2px solid var(--color-focus-ring);
+  outline: 2px solid var(--color-border-focus);
   outline-offset: 1px;
-  border-color: var(--color-brand);
+  border-color: var(--color-primary);
 }
 textarea { resize: vertical; font-family: inherit; line-height: 1.45; min-height: 44px; }
 select { background: var(--color-bg-elevated); color: var(--color-text-primary); }
@@ -212,7 +212,7 @@ select { background: var(--color-bg-elevated); color: var(--color-text-primary);
   font-family: var(--font-mono);
   font-weight: 600;
 }
-.role-pill.master { background: var(--color-brand-subtle); color: var(--color-brand-text); border: 1px solid var(--color-border-strong); }
+.role-pill.master { background: var(--color-primary-subtle); color: var(--color-primary-text); border: 1px solid var(--color-border-strong); }
 .role-pill.guest  { background: transparent; border: 1px solid var(--color-border-strong); color: var(--color-text-tertiary); }
 
 /* ---- .session-strip (signed-in badge) ---- */
@@ -254,7 +254,7 @@ select { background: var(--color-bg-elevated); color: var(--color-text-primary);
   transition: background var(--transition-fast), color var(--transition-fast);
 }
 .theme-toggle:hover { background: var(--color-bg-hover); }
-.theme-toggle:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }
+.theme-toggle:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
 .theme-toggle svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---- .error-banner (always has aria-live=polite in markup) ---- */
@@ -276,7 +276,7 @@ select { background: var(--color-bg-elevated); color: var(--color-text-primary);
 }
 .status-banner.err  { color: var(--color-error);   border-color: var(--color-error); }
 .status-banner.ok   { color: var(--color-success); border-color: var(--color-success); }
-.status-banner.warn { color: var(--color-warning); border-color: var(--color-warning); }
+.status-banner.warn { color: var(--color-accent);  border-color: var(--color-accent); }
 
 /* ---- .badge (small inline status pill) ---- */
 .badge {
@@ -296,7 +296,7 @@ select { background: var(--color-bg-elevated); color: var(--color-text-primary);
 }
 .badge-info    { background: var(--color-info-subtle);    color: var(--color-info-text); }
 .badge-success { background: var(--color-success-subtle); color: var(--color-success-text); }
-.badge-warn    { background: var(--color-warning-subtle); color: var(--color-warning-text); }
+.badge-warn    { background: var(--color-accent-subtle);  color: var(--color-accent-text); }
 .badge-error   { background: var(--color-error-subtle);   color: var(--color-error-text); }
 
 /* ---- .sr-only ---- */
@@ -314,7 +314,6 @@ select { background: var(--color-bg-elevated); color: var(--color-text-primary);
   .panel { padding: var(--space-4); }
   .stack-mobile { display: block !important; }
   .hide-mobile { display: none !important; }
-  /* Page wrappers commonly use these; guarantee side breathing room on phones. */
   .wrap { padding-left: 14px; padding-right: 14px; }
 }
 
@@ -340,9 +339,9 @@ select { background: var(--color-bg-elevated); color: var(--color-text-primary);
   white-space: nowrap;
 }
 .mode-chip[aria-pressed="true"] {
-  background: var(--color-brand);
-  color: var(--color-brand-on);
-  box-shadow: var(--glow-brand);
+  background: var(--color-primary);
+  color: var(--color-primary-on);
+  box-shadow: var(--glow-primary);
 }
 @media (pointer: coarse) {
   .mode-chip { min-height: 44px; }
@@ -356,7 +355,7 @@ select { background: var(--color-bg-elevated); color: var(--color-text-primary);
   cursor: not-allowed;
 }
 .mode-chip:focus-visible {
-  outline: 2px solid var(--color-focus-ring);
+  outline: 2px solid var(--color-border-focus);
   outline-offset: 2px;
 }
 
@@ -374,7 +373,7 @@ select { background: var(--color-bg-elevated); color: var(--color-text-primary);
   padding: 4px 12px;
 }
 .speed-timer.active { display: inline-flex; }
-.speed-timer.warn   { color: var(--color-warning); border-color: var(--color-warning); }
+.speed-timer.warn   { color: var(--color-accent); border-color: var(--color-accent); }
 .speed-timer.danger { color: var(--color-error);   border-color: var(--color-error);   }
 
 /* ---- .drafter-fallback (the AI drafter's key paste panel) ---- */
@@ -471,11 +470,11 @@ select { background: var(--color-bg-elevated); color: var(--color-text-primary);
   cursor: pointer;
   transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
 }
-.mc-opt:hover:not(:disabled) { background: var(--color-bg-hover); border-color: var(--color-brand); }
+.mc-opt:hover:not(:disabled) { background: var(--color-bg-hover); border-color: var(--color-primary); }
 .mc-opt.mc-correct { background: var(--color-success-subtle); border-color: var(--color-success); color: var(--color-success-text); }
 .mc-opt.mc-wrong   { background: var(--color-error-subtle);   border-color: var(--color-error);   color: var(--color-error-text); }
 .mc-opt:disabled   { cursor: default; }
-.mc-opt:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }
+.mc-opt:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
 .mc-feedback {
   margin-top: var(--space-3);
   font-size: 13.5px;
@@ -502,7 +501,7 @@ select { background: var(--color-bg-elevated); color: var(--color-text-primary);
   text-align: center;
 }
 .type-feedback.type-got     { background: var(--color-success-subtle); color: var(--color-success-text); }
-.type-feedback.type-almost  { background: var(--color-warning-subtle); color: var(--color-warning-text); }
+.type-feedback.type-almost  { background: var(--color-accent-subtle); color: var(--color-accent-text); }
 .type-feedback.type-missed  { background: var(--color-error-subtle);   color: var(--color-error-text); }
 
 /* Match the pairs grid */
@@ -525,11 +524,11 @@ select { background: var(--color-bg-elevated); color: var(--color-text-primary);
   min-height: 44px;
   transition: background var(--transition-fast), border-color var(--transition-fast), opacity var(--transition-fast);
 }
-.match-cell:hover:not(.matched):not(:disabled) { background: var(--color-bg-hover); border-color: var(--color-brand); }
-.match-cell.selected { background: var(--color-brand-subtle); border-color: var(--color-brand); }
+.match-cell:hover:not(.matched):not(:disabled) { background: var(--color-bg-hover); border-color: var(--color-primary); }
+.match-cell.selected { background: var(--color-primary-subtle); border-color: var(--color-primary); }
 .match-cell.matched  { opacity: 0.5; cursor: default; background: var(--color-success-subtle); border-color: var(--color-success); color: var(--color-success-text); }
 .match-cell.mc-wrong { background: var(--color-error-subtle); border-color: var(--color-error); }
-.match-cell:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }
+.match-cell:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
 @media (max-width: 560px) {
   .match-grid { grid-template-columns: 1fr; }
 }
@@ -540,7 +539,7 @@ select { background: var(--color-bg-elevated); color: var(--color-text-primary);
   font-family: var(--font-mono);
   font-size: 56px;
   font-weight: 700;
-  color: var(--color-brand);
+  color: var(--color-primary);
   line-height: 1;
 }
 .speed-summary-label {
@@ -559,7 +558,7 @@ select { background: var(--color-bg-elevated); color: var(--color-text-primary);
    light and dark because --color-focus-ring flips per theme. Form fields use
    a 1px offset (above) so the ring never clips inside tight rows. */
 *:focus-visible {
-  outline: 2px solid var(--color-focus-ring);
+  outline: 2px solid var(--color-border-focus);
   outline-offset: 2px;
   box-shadow: none;
 }
@@ -582,3 +581,175 @@ button:focus-visible { box-shadow: 0 0 0 4px var(--color-bg); }
     scroll-behavior: auto !important;
   }
 }
+
+/* ---- Table shell (shared) ---- */
+.table-shell {
+  background: var(--color-surface-glass);
+  border: 1px solid var(--color-glass-border);
+  border-radius: var(--radius-lg);
+  backdrop-filter: var(--backdrop-blur);
+  -webkit-backdrop-filter: var(--backdrop-blur);
+  overflow: hidden;
+}
+.table-shell table { background: transparent; width: 100%; border-collapse: collapse; }
+.table-shell thead th {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-secondary);
+  background: transparent;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--color-glass-border);
+}
+.table-shell tbody td {
+  padding: 10px 14px;
+  font-size: 13px;
+  border-bottom: 1px solid var(--color-glass-border);
+  vertical-align: top;
+}
+.table-shell tbody tr:nth-child(even) td { background: rgba(255, 255, 255, 0.06); }
+[data-theme="light"] .table-shell tbody tr:nth-child(even) td { background: rgba(12, 14, 14, 0.04); }
+.table-shell tbody tr:last-child td { border-bottom: none; }
+.table-shell tbody tr:hover td { background: var(--color-hover-wash); }
+
+/* Mobile table stacking */
+@media (max-width: 640px) {
+  .table-shell table, .table-shell tbody, .table-shell tr, .table-shell td { display: block; width: 100%; }
+  .table-shell thead { display: none; }
+  .table-shell tbody tr { border-bottom: 1px solid var(--color-border); }
+  .table-shell tbody tr:last-child { border-bottom: none; }
+  .table-shell tbody td {
+    border-bottom: none;
+    padding: 7px 14px;
+  }
+  .table-shell tbody tr:nth-child(even) td,
+  .table-shell tbody tr:hover td { background: transparent; }
+  .table-shell tbody td::before {
+    content: attr(data-label);
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-tertiary);
+    margin-bottom: 2px;
+  }
+}
+
+/* ---- Empty state ---- */
+.empty {
+  text-align: center;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  padding: 34px 10px;
+  background: var(--color-surface-glass);
+  border: 1px solid var(--color-glass-border);
+  border-radius: var(--radius-lg);
+  backdrop-filter: var(--backdrop-blur);
+  -webkit-backdrop-filter: var(--backdrop-blur);
+}
+
+/* ---- Card list (manage views) ---- */
+.card-list { display: flex; flex-direction: column; gap: 0; padding: 2px 14px 8px; }
+.card-row {
+  display: flex; align-items: center; gap: 12px; padding: 11px 4px;
+  border-bottom: 1px dashed var(--color-border);
+}
+.card-row:last-child { border-bottom: none; }
+.card-row:hover { background: var(--color-hover-wash); }
+.card-row .deck-pill {
+  font-family: var(--font-mono); font-size: 10.5px;
+  color: var(--color-primary-text); background: var(--color-primary-subtle);
+  padding: 2px 6px; border-radius: 4px; flex-shrink: 0;
+}
+.card-row .front-snip { font-size: 13.5px; color: var(--color-text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card-row label { display: flex; align-items: center; gap: 12px; overflow: hidden; cursor: pointer; flex: 1; min-width: 0; font-size: inherit; font-weight: inherit; text-transform: none; letter-spacing: normal; color: inherit; }
+.row-actions { display: flex; gap: 6px; flex-shrink: 0; }
+.row-actions button { padding: 5px 10px; font-size: 12px; border-radius: 6px; }
+
+/* Custom checkboxes — aligned on baseline */
+input[type="checkbox"].card-select, input[type="checkbox"].deck-select-all {
+  appearance: none; -webkit-appearance: none; margin: 0; flex-shrink: 0;
+  width: 17px; height: 17px; border-radius: 5px;
+  border: 1.5px solid var(--color-border);
+  background: var(--color-bg); cursor: pointer; position: relative;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+input[type="checkbox"].card-select:hover, input[type="checkbox"].deck-select-all:hover { border-color: var(--color-primary); }
+input[type="checkbox"].card-select:checked, input[type="checkbox"].deck-select-all:checked { background: var(--color-primary); border-color: var(--color-primary); }
+input[type="checkbox"].card-select:checked::after, input[type="checkbox"].deck-select-all:checked::after {
+  content: ''; position: absolute; left: 5px; top: 1px; width: 4px; height: 9px;
+  border: solid var(--color-primary-on); border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+@media (pointer: coarse) {
+  input[type="checkbox"].card-select, input[type="checkbox"].deck-select-all { width: 22px; height: 22px; }
+  input[type="checkbox"].card-select:checked::after, input[type="checkbox"].deck-select-all:checked::after { left: 7px; top: 2px; }
+}
+
+/* ---- Deck tree nodes ---- */
+.dnode > summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: center; gap: 10px;
+  min-height: 48px; padding: 8px 12px;
+  border-radius: 12px; line-height: 1.55;
+}
+.dnode > summary::-webkit-details-marker { display: none; }
+.dnode > summary::before { content: '▸'; color: var(--color-text-tertiary); font-size: 11px; width: 10px; flex-shrink: 0; transition: transform var(--transition-fast); }
+.dnode[open] > summary::before { transform: rotate(90deg); color: var(--color-accent-text); }
+.dnode > summary:hover { background: var(--color-hover-wash); }
+.dn-name { flex: 1; min-width: 0; color: var(--color-text-primary); font-weight: 600; font-size: 14px; overflow-wrap: anywhere; }
+.dn-meta { font-family: var(--font-mono); font-size: 11px; color: var(--color-text-secondary); white-space: nowrap; padding: 4px 9px; border-radius: 999px; background: var(--color-primary-subtle); }
+.dn-start { flex-shrink: 0; min-height: 34px; padding: 4px 12px; }
+.dn-body { margin-left: 14px; padding: 6px 0 8px 18px; border-left: 2px solid var(--color-border-strong); }
+.dnode .card-list { padding: 0 0 4px; }
+.dnode .card-row { padding: 9px 8px; gap: 10px; line-height: 1.6; }
+.dnode .front-snip { white-space: normal; overflow: visible; text-overflow: clip; font-size: 13px; line-height: 1.65; overflow-wrap: anywhere; }
+.dnode.d0 { background: var(--color-surface-glass); border: 1px solid var(--color-glass-border); border-radius: var(--radius-lg); backdrop-filter: var(--backdrop-blur); -webkit-backdrop-filter: var(--backdrop-blur); margin-bottom: 10px; padding: 5px 7px 7px; }
+.dnode.d0 > summary .dn-name { font-family: var(--font-display); font-size: 15px; font-weight: 700; }
+.dnode.d0 > .dn-body { margin-left: 16px; padding: 2px 6px 8px 18px; }
+.dnode.d0[open] > summary { border-bottom: 1px solid var(--color-border); border-radius: 12px 12px 0 0; margin-bottom: 4px; }
+.dnode.d1 > summary .dn-name { font-size: 14px; }
+.dnode.d2 > summary .dn-name, .dnode.d3 > summary .dn-name { font-size: 13.5px; font-weight: 500; }
+.dnode summary .deck-select-all { margin: 0 2px; }
+
+/* Nesting guide lines */
+.dnode:not(.d0) > summary { position: relative; }
+.dnode:not(.d0) > summary::after { content: ''; position: absolute; left: -18px; top: 50%; width: 14px; border-top: 2px solid var(--color-border-strong); }
+.dn-empty { font-style: italic; }
+@media (max-width: 560px) {
+  .dnode:not(.d0) > summary::after { left: -11px; width: 8px; }
+  .dn-body { margin-left: 7px; padding-left: 11px; }
+  .dnode.d0 > .dn-body { margin-left: 9px; padding: 2px 2px 6px 11px; }
+  .dnode > summary { padding: 4px 6px; gap: 6px; }
+  .dn-meta { font-size: 10.5px; }
+  .dnode:not(.deck-group) > summary { display: grid; grid-template-columns: 10px 1fr auto; column-gap: 8px; row-gap: 0; align-items: center; }
+  .dnode:not(.deck-group) > summary .dn-name { grid-column: 2; grid-row: 1; }
+  .dnode:not(.deck-group) > summary .dn-meta { grid-column: 2; grid-row: 2; white-space: normal; }
+  .dnode:not(.deck-group) > summary .dn-start { grid-column: 3; grid-row: 1 / span 2; }
+}
+
+/* ---- Collapsible sections ---- */
+.coll-section { margin-bottom: 22px; }
+.coll-section > .section-toolbar { margin-bottom: 0; padding: 6px 0; border-bottom: 1px solid var(--color-border); }
+.coll-section.open > .section-toolbar { margin-bottom: 14px; }
+.sec-h { margin: 0; font-family: var(--font-display); font-size: 19px; color: var(--color-text-primary); }
+.sec-toggle {
+  display: inline-flex; align-items: center; gap: 10px;
+  min-height: 40px; padding: 4px 8px 4px 0;
+  border: none; background: none; color: inherit; font: inherit; cursor: pointer; border-radius: var(--radius-sm);
+}
+.sec-toggle:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
+.sec-sign {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px; border-radius: 50%;
+  border: 1.5px solid var(--color-border);
+  font-family: var(--font-mono); font-size: 16px; line-height: 1;
+  color: var(--color-text-tertiary);
+  transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+.sec-toggle:hover .sec-sign, .coll-section.open .sec-sign {
+  background: var(--color-accent-subtle); color: var(--color-accent-text); border-color: var(--color-accent);
+}
+.coll-section:not(.open) .sec-open-only, .coll-section:not(.open) #addDeckToggleBtn { display: none !important; }

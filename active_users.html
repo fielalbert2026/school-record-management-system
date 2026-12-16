@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Active Users — Personalized School Record Management System</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <link rel="stylesheet" href="shared/design-tokens.css">
 <link rel="stylesheet" href="shared/components.css">
@@ -33,14 +33,14 @@
   .note{ font-size:12px; color:var(--muted); }
   .pulse-dot{
     display:inline-block; width:9px; height:9px; border-radius:50%;
-    background: var(--color-brand); margin-right:7px; vertical-align:middle;
-    box-shadow: 0 0 0 0 rgb(196 245 63 / .55), 0 0 6px rgb(196 245 63 / .4);
+    background: var(--color-primary); margin-right:7px; vertical-align:middle;
+    box-shadow: 0 0 0 0 rgba(45 212 191 / .55), 0 0 6px rgba(45 212 191 / .4);
     animation: presence-pulse 2.4s ease-out infinite;
   }
   @keyframes presence-pulse {
-    0%   { box-shadow: 0 0 0 0 rgb(196 245 63 / .55), 0 0 6px rgb(196 245 63 / .4); }
-    70%  { box-shadow: 0 0 0 10px rgb(196 245 63 / 0), 0 0 12px rgb(196 245 63 / .3); }
-    100% { box-shadow: 0 0 0 0 rgb(196 245 63 / .55), 0 0 6px rgb(196 245 63 / .4); }
+    0%   { box-shadow: 0 0 0 0 rgba(45 212 191 / .55), 0 0 6px rgba(45 212 191 / .4); }
+    70%  { box-shadow: 0 0 0 10px rgba(45 212 191 / 0), 0 0 12px rgba(45 212 191 / .3); }
+    100% { box-shadow: 0 0 0 0 rgba(45 212 191 / .55), 0 0 6px rgba(45 212 191 / .4); }
   }
   .live-stat{ display:flex; align-items:center; gap:14px; }
   .live-stat .num{ font-family:var(--font-display); font-weight:900; font-size:32px; color:var(--color-text-primary); line-height:1; }
@@ -48,7 +48,7 @@
   .role-row{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-bottom:20px; }
   @media (max-width:560px){ .role-row{grid-template-columns:1fr;} }
   .role-card{ background:var(--color-surface-glass); border:1px solid var(--color-glass-border); border-radius:var(--radius-lg); backdrop-filter:var(--backdrop-blur); -webkit-backdrop-filter:var(--backdrop-blur); padding:18px 20px; }
-  .role-card.master{ border-color: var(--color-brand); box-shadow:var(--glow-brand); }
+  .role-card.master{ border-color: var(--color-primary); box-shadow:var(--glow-primary); }
   .role-card.guest{ border-color: var(--color-accent); }
   .role-card-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
   .role-card h3{ font-family:var(--font-display); font-size:15px; color:var(--color-text-primary); margin:0; }
@@ -79,6 +79,7 @@
   tbody tr:hover td{ background:var(--color-hover-wash); }
   td.ts{ font-family:var(--font-mono); font-size:12px; color:var(--color-text-secondary); white-space:nowrap; }
   td.name{ font-weight:600; color:var(--ink); }
+  td.action{font-weight:600; color:var(--color-brand-text);}
   .end-session-btn{font-size:11px; padding:6px 9px; white-space:nowrap; color:var(--color-error-text);}
   @media (max-width: 640px) {
     table, tbody, tr, td { display: block; width: 100%; }
